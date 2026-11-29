@@ -156,7 +156,306 @@ dl.t-detail dd{margin:0;color:var(--ink)}
 
 <h2>Slices</h2>
 
+<h3>S6</h3>
+
+<h5>Covers</h5>
+
+<p>P1</p>
+
+<pre><code>An assistant connects to the local Lighthouse MCP server over stdio, lists its skills, gets each skill and reads every file it lists.
+</code></pre>
+
+<pre><code>One skill per skill folder in the repository; each skill lists exactly its folder&#x27;s files without the evals folder; each file&#x27;s digest is the sha256 of its repository bytes and its content equals those bytes.
+</code></pre>
+
+<pre><code>The assistant has every Lighthouse skill of this server version, complete and unchanged, with no download or setup per skill.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-stdio/src/skills.test.ts</p>
+
+<p>the local MCP server&#x27;s skills &gt; gives an assistant every Lighthouse skill with all its files, byte for byte, and none of its evals</p>
+
+<pre><code>A server that serves the files with the right bytes but lists them under a different skill name taken from the folder instead of the frontmatter; both are equal by the build check, so this is accepted.
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+
+
+<h5>Covers</h5>
+
+<p>P8</p>
+
+<pre><code>An assistant asks the local server directly for the lighthouse skill&#x27;s evals cases file, which exists in the repository.
+</code></pre>
+
+<pre><code>The read is refused as resource not found for that address.
+</code></pre>
+
+<pre><code>An assistant can never load the maintainer&#x27;s eval cases, even by asking for them by name.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-stdio/src/skills.test.ts</p>
+
+<p>the local MCP server&#x27;s skills &gt; refuses to serve a skill&#x27;s evals file as not found</p>
+
+<pre><code>A server that refuses every read with a not-found answer; the first scenario reads every listed file and would fail it.
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+<h5>Covers</h5>
+
+<p>P5</p>
+
+<pre><code>An assistant connects to the local server over stdio and lists its tools.
+</code></pre>
+
+<pre><code>The tool names and descriptions equal the shared tool table of the server core.
+</code></pre>
+
+<pre><code>After the SDK upgrade the assistant finds the same Lighthouse tools as before.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-stdio/src/skills.test.ts</p>
+
+<p>the local MCP server&#x27;s skills &gt; still offers the assistant every Lighthouse tool, as it did before</p>
+
+<pre><code>A tool whose input schema or answer changed in the upgrade; those are held by the existing tool tests, which move to SDK v2 with their assertions unchanged.
+</code></pre>
+
+<h6>Obligations</h6>
+
 <p>None.</p>
+
+<h5>Covers</h5>
+
+<p>P9</p>
+
+<pre><code>The build checks three skill folders: a valid one, one with no SKILL.md, and one whose frontmatter name differs from its folder name.
+</code></pre>
+
+<pre><code>The build is refused, the refusal names exactly the two broken folders, and each problem says what is wrong.
+</code></pre>
+
+<pre><code>A broken skill folder stops the build and says which folder to fix, so no server ships a wrong skill.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-core/build/collectServedSkills.test.ts</p>
+
+<p>the build&#x27;s check of the skill folders &gt; stops the build and names both folders when one has no SKILL.md and another is named apart from its folder</p>
+
+<pre><code>A refusal whose message names the folder but gives a wrong reason; only a non-empty reason is checked, since the wording is not pinned.
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+<h5>Covers</h5>
+
+<p>P8</p>
+
+<pre><code>The build checks generated skill trees of up to four folders, valid or broken, with up to three references and up to three evals files each, and a folder whose only extra file is evals cases.
+</code></pre>
+
+<pre><code>Whenever the build succeeds, no served file lies under a skill&#x27;s evals folder.
+</code></pre>
+
+<pre><code>Eval cases never reach a built server, whatever the skill folders hold.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-core/build/collectServedSkills.test.ts</p>
+
+<p>the build&#x27;s check of the skill folders &gt; never serves a file under a skill&#x27;s evals folder (L1)</p>
+
+<pre><code>A collector that refuses every tree; the next property requires valid trees to build.
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+
+<h5>Covers</h5>
+
+<p>P1</p>
+
+<pre><code>The build checks generated valid skill trees, and a folder with references and evals.
+</code></pre>
+
+<pre><code>The build succeeds and serves exactly each folder&#x27;s files without the evals folder, byte for byte, the expected set computed by filtering the tree.
+</code></pre>
+
+<pre><code>Every file of a skill that an assistant needs is in the server, and nothing else.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-core/build/collectServedSkills.test.ts</p>
+
+<p>the build&#x27;s check of the skill folders &gt; serves exactly every file of valid skill folders except their evals (L2)</p>
+
+<pre><code>A collector that also accepts dotfiles; the refusal property covers dotfiles.
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+
+<h5>Covers</h5>
+
+<p>P9</p>
+
+<pre><code>The build checks generated skill trees with at least one broken folder, each fault chosen first: no SKILL.md, a wrong frontmatter name or a dotfile.
+</code></pre>
+
+<pre><code>The build is refused and the folders named in the problems are exactly the broken ones.
+</code></pre>
+
+<pre><code>One failed build lists every broken skill folder at once, and no correct one.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-core/build/collectServedSkills.test.ts</p>
+
+<p>the build&#x27;s check of the skill folders &gt; refuses a build that has broken folders, naming every broken folder and only those (L3)</p>
+
+<pre><code>A collector that names a broken folder twice; folders are compared as a set.
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+<h5>Covers</h5>
+
+<p>P1</p>
+
+<pre><code>An assistant starts the built stdio server with node over a real pipe and lists its skills.
+</code></pre>
+
+<pre><code>One skill per skill folder in the repository.
+</code></pre>
+
+<pre><code>The published server carries the skills itself; nothing else needs to be installed.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-stdio/src/skills.built.test.ts</p>
+
+<p>the built stdio server &gt; serves the Lighthouse skills that are built into it</p>
+
+<pre><code>A built server that lists the skills but serves stale bytes; the zip parity test reads every file of the built server.
+</code></pre>
+
+<h6>Obligations</h6>
+
+<p>None.</p>
+
+<h5>Covers</h5>
+
+<p>P8</p>
+
+<pre><code>The release zips are packed by the real packing script from the same commit; an assistant on the built stdio server gets each skill and reads every file.
+</code></pre>
+
+<pre><code>For every skill folder the served file paths equal the zip entries and each file&#x27;s bytes equal the unzipped bytes; a missing zip or tool fails naming it.
+</code></pre>
+
+<pre><code>A skill loaded from the server is the same skill as the zip a user may have installed.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>skills/skills.served.built.test.ts</p>
+
+<p>the skills a built server serves &gt; are, for every skill, exactly the files of that skill&#x27;s release zip, byte for byte</p>
+
+<pre><code>Both the zip and the server leave out a file wrongly in the same way; the in-process scenario compares the served files with the repository folder.
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+
+<h5>Covers</h5>
+
+<p>P1</p>
+
+<pre><code>Every production source file of the server core, including files added later, is scanned.
+</code></pre>
+
+<pre><code>None reads the process environment, imports the file system or imports the build shell.
+</code></pre>
+
+<pre><code>Every way to run the server gets the same built-in skills; the core never reads skill files at run time.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-core/src/architecture.test.ts</p>
+
+<p>mcp-core&#x27;s production source &gt; reads no environment, opens no file and never reaches into the build shell</p>
+
+<pre><code>A file that reaches the environment through a computed property name; only the plain process.env spelling is found.
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+<h5>Covers</h5>
+
+<p>P1</p>
+
+<pre><code>The off setting is given each value of its table, and generated file bytes pass the bundler plugin.
+</code></pre>
+
+<pre><code>Only false turns skills off and tools stay the same in both states; served digests equal the sha256 of the repository bytes for any bytes.
+</code></pre>
+
+<pre><code>Not observed in this slice; covered where the switch and the plugin test are built.
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>NotTested</p>
+
+<pre><code>The off switch and the plugin byte round trip are built by later slices: the switch values and the on and off tool lists by the off switch slice, generated bytes with CRLF through the bundler plugin by the new skill folder slice, whose oracles drive them. S6 has no off switch and declares no plugin test.
+</code></pre>
+
+<p>acceptance designer of S8 (L5, L7) and S7 (L6 generated bytes)</p>
 
 <h2>Expectations</h2>
 
