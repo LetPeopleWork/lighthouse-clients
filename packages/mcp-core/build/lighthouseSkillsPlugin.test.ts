@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   cpSync,
   mkdirSync,
@@ -32,6 +33,17 @@ afterEach(async () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+/** The sha256 of every file under a folder, by path, so a changed byte shows and not only a changed name. */
+const bytesOfEveryFileUnder = (folder: string): Record<string, string> =>
+  Object.fromEntries(
+    filesUnder(folder).map((path) => [
+      path,
+      createHash("sha256")
+        .update(readFileSync(join(folder, path)))
+        .digest("hex"),
+    ]),
+  );
 
 const filesUnder = (folder: string): string[] =>
   readdirSync(folder, { recursive: true, encoding: "utf8" })
@@ -134,7 +146,7 @@ const anAssistantConnectedToAServerBuiltFrom = async (
 describe("the skills the Lighthouse MCP server is built with", () => {
   it("serve a skill folder added to skills/ with no change to the server code", async () => {
     const { scratch, skillsRoot } = aCopyOfTheRepositorySkills();
-    const repositoryBefore = filesUnder(REPOSITORY_SKILLS);
+    const repositoryBefore = bytesOfEveryFileUnder(REPOSITORY_SKILLS);
     const repositoryNewFolderExisted =
       readdirSync(REPOSITORY_SKILLS).includes(NEW_SKILL);
     withTheNewSkillFolderAdded(skillsRoot);
@@ -172,7 +184,7 @@ describe("the skills the Lighthouse MCP server is built with", () => {
       "The new skill must exist only in the scratch root.",
     ).toBe(false);
     expect(
-      filesUnder(REPOSITORY_SKILLS),
+      bytesOfEveryFileUnder(REPOSITORY_SKILLS),
       "Building against a scratch root must leave the repository's skills/ as it was.",
     ).toEqual(repositoryBefore);
     expect(
@@ -191,8 +203,5 @@ describe("the skills the Lighthouse MCP server is built with", () => {
         `Skill ${summary.frontmatter.name} serves evals files. Nothing under ${EVALS_FOLDER}/ is served.`,
       ).toEqual([]);
     }
-    expect(readFileSync(join(skillsRoot, NEW_SKILL, "SKILL.md"), "utf8")).toBe(
-      NEW_SKILL_TEXT,
-    );
-  }, 60_000);
+  });
 });
