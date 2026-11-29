@@ -3,7 +3,8 @@
 "B": 3,
 "C": 1,
 "D": 16,
-"F": 307,
+"E": 11,
+"F": 329,
 "K": 14,
 "L": 7,
 "N": 7,
@@ -1316,6 +1317,110 @@
 }
 }
 },
+"expectations": {
+"rows": [
+{
+"blocking": "yes",
+"id": "E1",
+"lacuna": "F309",
+"promises": [
+"P1"
+],
+"text": "F308"
+},
+{
+"blocking": "yes",
+"id": "E2",
+"lacuna": "F311",
+"promises": [
+"P2"
+],
+"text": "F310"
+},
+{
+"blocking": "yes",
+"id": "E3",
+"isolated": "yes",
+"lacuna": "F313",
+"promises": [
+"P3"
+],
+"text": "F312"
+},
+{
+"blocking": "yes",
+"id": "E4",
+"lacuna": "F315",
+"promises": [
+"P4"
+],
+"text": "F314"
+},
+{
+"blocking": "yes",
+"id": "E5",
+"lacuna": "F317",
+"promises": [
+"P5"
+],
+"text": "F316"
+},
+{
+"blocking": "yes",
+"id": "E6",
+"lacuna": "F319",
+"promises": [
+"P6"
+],
+"text": "F318"
+},
+{
+"blocking": "no",
+"id": "E7",
+"lacuna": "F321",
+"promises": [
+"P7"
+],
+"text": "F320"
+},
+{
+"blocking": "yes",
+"id": "E8",
+"lacuna": "F323",
+"promises": [
+"P8"
+],
+"text": "F322"
+},
+{
+"blocking": "yes",
+"id": "E9",
+"lacuna": "F325",
+"promises": [
+"P9"
+],
+"text": "F324"
+},
+{
+"blocking": "yes",
+"id": "E10",
+"lacuna": "F327",
+"promises": [
+"P10"
+],
+"text": "F326"
+},
+{
+"blocking": "no",
+"id": "E11",
+"lacuna": "F329",
+"promises": [
+"P11"
+],
+"text": "F328"
+}
+]
+},
 "facts": {
 "F1": "ADO #6709. Original: 'https://modelcontextprotocol.io/community/working-groups/skills-over-mcp — maybe a new/better way to distribute the Lighthouse skills?' Maintainer, 2026-11-29: 'we only want to do if this is a standard' / 'solve as part of this story ... it's ok to have a major upgrade. important for this: we have more than one skill, and we probably add more over time, so it should account for that'",
 "F10": "A skill's evals folder is never served",
@@ -1542,7 +1647,29 @@
 "F305": "Markdown only; no types.",
 "F306": "Prose only.",
 "F307": "Prose only; no consumer.",
+"F308": "A user connects an MCP-capable assistant to the Lighthouse MCP server and can list every Lighthouse skill of that server's version and read each one, without downloading or installing anything per skill.",
+"F309": "The oracle may see a list but not that every skill is readable in full, nor that no per-skill setup is needed.",
 "F31": "Decision 4 (maintainer): a user with a skill zip installed who also gets it from the server is told by the install docs to remove the zip in a host with skills over MCP. No code.",
+"F310": "A new skill folder added under skills/ appears among the served skills after the next build, with no change to server code.",
+"F311": "Oracle may check only current skills, not that a freshly added folder is picked up without code edits, nor that it is absent before rebuild.",
+"F312": "The same skills are listed and readable through stdio (npm package), the MCPB bundle, and mcp-http (npm package and container).",
+"F313": "An oracle on one transport cannot show the others; the MCPB bundle and container are installed artifacts a unit check does not see.",
+"F314": "With LIGHTHOUSE_SKILLS_ENABLED unset the server serves skills; with it set to false it serves none.",
+"F315": "Other values (empty, true, mixed case) and the unset case on every transport may go unobserved.",
+"F316": "Every existing MCP tool still lists and returns the same results as before the SDK v2 upgrade, on each transport.",
+"F317": "Oracle may check tool names only, not input schemas, outputs or error behavior versus the previous version.",
+"F318": "The per-skill zips are still produced on the release, unchanged in content, and the existing CI check that every skill zip exists still passes.",
+"F319": "Existence check does not show zip content is unchanged or that evals stay excluded as before.",
+"F320": "The clients README names which hosts get skills over MCP, tells a user with an installed skill zip to remove it in such a host, and names LIGHTHOUSE_SKILLS_ENABLED=false.",
+"F321": "A text check cannot show the host list is correct or that the advice is clear to a reader.",
+"F322": "Reading a skill through MCP shows SKILL.md and its references but no file from its evals folder.",
+"F323": "Oracle may check one skill or listing only, not a direct read of an evals path by name.",
+"F324": "Building the server with a skills/ folder lacking SKILL.md, or whose frontmatter name differs from the folder name, fails and names that folder; no server artifact results.",
+"F325": "Oracle may see failure without the folder being named, or a stale artifact left behind.",
+"F326": "With LIGHTHOUSE_SKILLS_ENABLED=false, a client asking what the server supports sees no skills extension and no skills, and the tools still work.",
+"F327": "Capability announcement and tool use on every transport may not both be observed.",
+"F328": "The Lighthouse AI integration docs page names hosts that get skills over MCP, says to remove an installed zip there, and names LIGHTHOUSE_SKILLS_ENABLED=false; the website Lighthouse page has one Agent Skills line on this with zips for other hosts.",
+"F329": "Host list correctness (open question) and the website one-line limit are not seen by a text check; website lives outside the clients repo.",
 "F40": "not supplied",
 "F42": "The assistant follows the skills that match the running server version; a user with an old zip removes it",
 "F44": "The assistant gets the skills of the running server version with no per-skill setup.",
