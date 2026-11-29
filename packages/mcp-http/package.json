@@ -4,6 +4,9 @@
   "description": "Streamable HTTP transport runtime for Lighthouse MCP",
   "repository": "https://github.com/LetPeopleWork/lighthouse-clients",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -37,7 +40,7 @@
   "dependencies": {
     "@letpeoplework/lighthouse-client": "workspace:*",
     "@letpeoplework/lighthouse-mcp-core": "workspace:*",
-    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.4.0",
     "undici": "^8.1.0"
   }

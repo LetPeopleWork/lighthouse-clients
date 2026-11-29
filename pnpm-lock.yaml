@@ -253,7 +253,7 @@ importers:
         specifier: workspace:*
         version: link:../mcp-core
       '@modelcontextprotocol/node':
-        specifier: ^2.1.2
+        specifier: 2.1.2
         version: 2.1.2(@modelcontextprotocol/server@2.4.0)
       '@modelcontextprotocol/server':
         specifier: 2.4.0
