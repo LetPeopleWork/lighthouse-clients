@@ -451,7 +451,7 @@ export const startMcpHttpServer = async (
   const skills =
     options.skillsServed === false ? undefined : await loadLighthouseSkills();
 
-  // Each request gets its own McpServer + transport (stateless/sessionless)
+  // Each request gets its own McpServer, built with that request's credentials; no session outlives a request.
   const httpServer = createServer(async (req, res) => {
     if (req.method === "GET" && req.url === "/health") {
       res.writeHead(200, { "content-type": "application/json" });
