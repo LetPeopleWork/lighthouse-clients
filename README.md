@@ -111,9 +111,9 @@ Both MCP servers (`@letpeoplework/lighthouse-mcp-stdio` and `@letpeoplework/ligh
 
 If you installed a skill zip in a host that loads skills over MCP, remove it, or the host has the skill twice.
 
-To serve no skills, set `LIGHTHOUSE_SKILLS_ENABLED=false`. The server then announces no skills extension and the tools stay. Unset, empty or `true` keeps the skills on; any other value keeps them on and warns at start. In the MCPB bundle (Claude Desktop extension) the same setting is `skills_enabled`, yes or no, on by default.
+To serve no skills, set `LIGHTHOUSE_SKILLS_ENABLED=false`. The server then announces no skills extension and the tools stay. Unset, empty or `true` keeps the skills on. The value is read in any case, with spaces ignored; any value other than `true` or `false` keeps them on and warns at start. In the MCPB bundle the same setting is `skills_enabled`, yes or no, on by default.
 
-After you upgrade the server, your assistant may ask you to approve the Lighthouse skills again, because their files changed: hosts tie their approval to the file digests.
+After you upgrade the server, your assistant may ask you to approve the Lighthouse skills again, because their files changed.
 
 ## Package Guides
 
