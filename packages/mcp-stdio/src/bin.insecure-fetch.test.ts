@@ -34,6 +34,7 @@ vi.mock("@letpeoplework/lighthouse-mcp-core", async (importOriginal) => {
   return {
     ...mod,
     registerMcpTools: vi.fn(),
+    attachLighthouseSkills: vi.fn(),
   };
 });
 

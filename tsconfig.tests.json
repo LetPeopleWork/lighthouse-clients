@@ -2,6 +2,7 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "composite": false,
     "declaration": false,
     "isolatedDeclarations": false,
@@ -10,6 +11,8 @@
   },
   "include": [
     "packages/*/src/**/*.ts",
+    "packages/*/build/**/*.ts",
+    "vitest.built.config.ts",
     "packages/*/test-support/**/*.ts",
     "test-support/**/*.ts",
     "skills/**/*.ts"

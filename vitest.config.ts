@@ -1,6 +1,10 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
+import { lighthouseSkillsPlugin } from "./packages/mcp-core/build/lighthouseSkillsPlugin";
 
 export default defineConfig({
+  plugins: [
+    lighthouseSkillsPlugin(new URL("./skills/", import.meta.url).pathname),
+  ],
   resolve: {
     alias: {
       "@letpeoplework/lighthouse-client": new URL(
@@ -26,7 +30,13 @@ export default defineConfig({
     },
   },
   test: {
-    include: ["packages/*/src/**/*.test.ts", "skills/**/*.test.ts"],
+    include: [
+      "packages/*/src/**/*.test.ts",
+      "packages/*/build/**/*.test.ts",
+      "skills/**/*.test.ts",
+    ],
+    // The built tests read dist, so they run after pnpm build, with pnpm test:built.
+    exclude: [...configDefaults.exclude, "**/*.built.test.ts"],
     coverage: {
       enabled: false,
     },

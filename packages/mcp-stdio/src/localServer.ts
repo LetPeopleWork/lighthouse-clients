@@ -15,6 +15,8 @@ import {
 } from "@letpeoplework/lighthouse-client";
 import {
   askingOnceInThisProcess,
+  attachLighthouseSkills,
+  loadLighthouseSkills,
   type McpUsageDataPort,
   type McpVoterKeyStore,
   registerMcpTools,
@@ -185,5 +187,6 @@ export const createLocalLighthouseMcpServer = async (
     voterKeyStore: createLocalVoterKeyStore(voterKeyScope, env),
     usageData: localUsageDataPort(voterKeyScope, env, createClient),
   });
+  attachLighthouseSkills(server, await loadLighthouseSkills());
   return server;
 };

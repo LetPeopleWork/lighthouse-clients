@@ -15,6 +15,8 @@ import {
   type UsageDataReporterDependencies,
 } from "@letpeoplework/lighthouse-client";
 import {
+  attachLighthouseSkills,
+  loadLighthouseSkills,
   type McpUsageDataPort,
   registerMcpTools,
 } from "@letpeoplework/lighthouse-mcp-core";
@@ -443,6 +445,8 @@ export const startMcpHttpServer = async (
           now: () => new Date(),
         });
 
+  const skills = await loadLighthouseSkills();
+
   // Each request gets its own McpServer + transport (stateless/sessionless)
   const httpServer = createServer(async (req, res) => {
     if (req.method === "GET" && req.url === "/health") {
@@ -503,6 +507,7 @@ export const startMcpHttpServer = async (
           voterKeyRequired: NO_SHARED_VOTES,
           usageData,
         });
+        attachLighthouseSkills(server, skills);
         return server;
       };
 

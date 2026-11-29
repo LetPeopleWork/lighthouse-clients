@@ -6,12 +6,11 @@ description: >
   connect an assistant to a Lighthouse instance, shares a Lighthouse screenshot, or asks a flow question
   about a Team or Portfolio they track in Lighthouse: when Work Items or a Feature will be done, how long
   one Work Item will take, Cycle Time, Throughput, WIP, Work Item Age, Blocked, SLE, predictability or
-  process behaviour charts. Not for: preparing or running Refinement, such as whether the Team is ready or how many more
-  Work Items to refine (the lighthouse-refinement skill); showing a saved Lighthouse report, such as a
-  Then & Now report, as a dashboard or document (the lighthouse-reports skill);
-  running the daily or deciding what to do today (the Lighthouse Daily Flow Review skill); metrics from a
-  file the person brought, such as a CSV export of their board (work from the file; the ProKanban skill
-  does that); or anything that is not a flow question, such as planning someone's week.
+  process behaviour charts. Not for: Refinement, such as whether the Team is ready or how many Work Items
+  to refine (the lighthouse-refinement skill); showing a saved Lighthouse report, such as Then & Now, as
+  a dashboard or document (the lighthouse-reports skill); running the daily or deciding what to do today
+  (the Lighthouse Daily Flow Review skill); metrics from a file the person brought, such as a CSV export
+  (the ProKanban skill); or anything that is not a flow question, such as planning someone's week.
 ---
 
 # Lighthouse Skill

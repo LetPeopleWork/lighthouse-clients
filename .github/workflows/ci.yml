@@ -56,6 +56,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Built tests (skills served from dist)
+        run: pnpm test:built
+
       - name: Smoke test bin launch (npx regression guard)
         run: |
           # mcp-stdio: must exit 1 with "Failed to resolve Lighthouse URL" when no URL configured
