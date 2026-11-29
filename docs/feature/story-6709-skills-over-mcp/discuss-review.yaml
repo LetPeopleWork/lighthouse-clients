@@ -1,0 +1,67 @@
+review_id: "story-6709-skills-over-mcp-discuss-review-round-2-2026-11-29"
+reviewer: "nw-product-owner-reviewer (Eclipse), read-only"
+round: 2 (final)
+artifacts_reviewed:
+  - "docs/feature/story-6709-skills-over-mcp/handoff.json (product section, authority; counters F90, P11, S10)"
+  - "docs/feature/story-6709-skills-over-mcp/brief.md (rewritten by nwdes)"
+  - "docs/feature/story-6709-skills-over-mcp/feature-delta.md (decision 6 added)"
+  - "docs/feature/story-6709-skills-over-mcp/diverge/recommendation.md"
+  - "skills/README.md (fact check)"
+  - "scripts/pack-skills.sh (fact check)"
+verdict: APPROVED
+blocking_count: 0
+non_blocking_count: 8
+
+round_1_findings:
+  B-1: {status: fixed, evidence: "P7 (clients README, S10) and P11 (docs page and website line, S10); host ruling keeps the docs page and website line in this feature"}
+  B-2: {status: fixed, evidence: "S9 observes existing tools over MCPB bundle and mcp-http (npm and container); P5 mapped to S6 and S9"}
+  B-3: {status: fixed, evidence: "P9 moved to S6 (the walking skeleton that creates the build step); S7 is P2 only, worded 'after the next build'. Residual N-R1"}
+  B-4: {status: fixed, evidence: "S9 observation is MCP-only plus the existing CI zip check; P6 observable named as the CI check"}
+  B-5: {status: fixed, evidence: "Decision 5 (F77) stays Confirmed as the maintainer chose it; host list moved to Open (Product) F80 and gated in P11 before the docs and website line are written"}
+  N-1: {status: resolved-by-host-ruling, evidence: "Ellipsis is the host's; F1 unchanged. Not a defect in this record."}
+  N-2: {status: partly-fixed, evidence: "F34 and F35 no longer in decisions and are not in promises or slices. F81 (Open, Design) and F82 (Quint, Proposed) still sit in the decisions list. Residual N-R2"}
+  N-3: {status: fixed, evidence: "F78 quotes the maintainer verbatim; SEP-2640 moved to a labelled desk evidence note"}
+  N-4: {status: fixed, evidence: "P2 (F56): 'served in the next build, with no code change to the server'"}
+  N-5: {status: fixed, evidence: "P1 (F53) has no method names; skills/list and skills/get moved to S6 observation (F86). P7 split. SEP-2640 still not glossed (N-R3)"}
+  N-6: {status: fixed, evidence: "F74 'No new build limits'; F81 records 512 and 16 MiB as a Design fact outside scope"}
+  N-7: {status: fixed, evidence: "Journey has a decline branch (F85) and the persona source (F83)"}
+  N-8: {status: partly-fixed, evidence: "Source lines added (F68, F71, F74) but placed inside the observable 'Then' text, not in an amendment or source field. Residual N-R4"}
+  N-9: {status: fixed, evidence: "Decision 6 (F79) confirms LIGHTHOUSE_SKILLS_ENABLED=false; P4 (F59) and P4 amendment use it; 'for example' removed"}
+
+new_blocking_issues: none
+
+residual_non_blocking:
+  - id: N-R1
+    location: "handoff.json S6 observation (F86); brief.md '### S6'"
+    note: "S6 is the walking skeleton and carries P9 (a build-command observation, not MCP). This is the placement I recommended in round 1, so it is accepted. Lead the slice with the MCP observable; state that the failing build is observed at the build command."
+  - id: N-R2
+    location: "handoff.json product.decisions F81 (Open, Design) and F82 (Proposed, Quint)"
+    note: "Design checks and the Quint note sit in the Decisions list. Move F82 to the feature-delta checklist; keep F81 as a Design open item, not a decision."
+  - id: N-R3
+    location: "brief.md Request and Decisions (SEP-2640)"
+    note: "SEP-2640 is not glossed for a reader. Add a one-line gloss at first use: 'the official MCP Skills extension (SEP-2640)'."
+  - id: N-R4
+    location: "handoff.json P8 (F68), P9 (F71)"
+    note: "The source line 'Source: existing scripts/pack-skills.sh contract' sits inside the observable Then text. Move it to the amendment or a source field, so the outcome reads as the observable only."
+  - id: N-R5
+    location: "handoff.json P11 (F73), slice S10 dependencies"
+    note: "P11 says 'the host list is verified first'. That is a gate on an Open item (F80). Make it an explicit precondition: S10 cannot start until F80 is closed by Product."
+  - id: N-R6
+    location: "handoff.json product.slices (S6 to S10)"
+    note: "Slice ids start at S6 and there is no S1 to S5. Renumber to S1 to S5 unless nwdes requires the new ids. Dependencies are unaffected."
+  - id: N-R7
+    location: "feature-delta.md 'Q2' answer"
+    note: "The Q2 answer still reads 'for example LIGHTHOUSE_SKILLS=off'. Decision 6 supersedes it. Add 'superseded by decision 6' to Q2 so the record has one setting name."
+  - id: N-R8
+    location: "S10 observation (F90) and skills/README.md"
+    note: "S10 says 'the clients README' without a path. Name the install-docs file in the slice. skills/README.md is the maintainer's skills README, not the install docs."
+
+checks:
+  1_request_and_scope: "Request F1 unchanged in brief and handoff. Scope_in (F22, F23, F74, F75) and scope_out (F26, F27) match maintainer decisions 1 to 6. The website and docs-page work is in scope by host ruling."
+  2_decisions: "Decisions 1 to 6 are Confirmed and worded faithfully. Open items F80 (host list, Product) and F81 (Design) are not presented as agreed. Setting name LIGHTHOUSE_SKILLS_ENABLED=false is confirmed by decision 6."
+  3_sad_paths: "P8, P9, P10 are each their own promise with an observable outcome. Pass."
+  4_slices: "5 slices. S6 is the only walking skeleton and folds the SDK v2 upgrade in. S7 to S10 each observe one behaviour. Dependencies make sense (S10 after S6, S8, S9). Residual: N-R1, N-R6."
+  5_promise_coverage: "P1 S6; P2 S7; P3 S9; P4 S8; P5 S6 and S9; P6 S9; P7 S10; P8 S6; P9 S6; P10 S8; P11 S10. All covered."
+  6_journey: "Four steps with the decline branch. Emotion 'not supplied' on all. No dead end. Pass."
+  7_language: "Mostly plain. Residual: SEP-2640 gloss (N-R3)."
+  tags: "No nWave tags required in this project; untagged scenarios are correct."

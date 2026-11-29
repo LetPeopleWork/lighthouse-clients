@@ -31,7 +31,8 @@
       "!**/*.tsbuildinfo",
       "!**/package.json",
       "!test-support/stalenessContract",
-      "!test-support/reportAnswers"
+      "!test-support/reportAnswers",
+      "!docs/feature"
     ]
   }
 }

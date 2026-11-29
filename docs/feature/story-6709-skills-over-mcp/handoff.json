@@ -1,0 +1,1884 @@
+{
+"counters": {
+"B": 3,
+"C": 1,
+"D": 16,
+"F": 307,
+"K": 14,
+"L": 7,
+"N": 7,
+"P": 11,
+"S": 10,
+"T": 2,
+"Y": 7
+},
+"design": {
+"paradigm": "functional",
+"shared": {
+"agreement": [
+{
+"contract": "MCP wire protocol between the Lighthouse servers and assistant hosts",
+"decision": "Migrated",
+"locator": "packages/mcp-stdio/src/runtime.ts:1",
+"party": "Producer",
+"reason": "F142"
+},
+{
+"contract": "MCP wire protocol between the Lighthouse servers and assistant hosts",
+"decision": "Migrated",
+"locator": "packages/mcp-http/src/bin.ts:507",
+"party": "Producer",
+"reason": "F143"
+},
+{
+"contract": "MCP wire protocol between the Lighthouse servers and assistant hosts",
+"decision": "UnchangedCompatible",
+"locator": "packages/mcp-stdio/mcpb/manifest.json:1",
+"party": "Consumer",
+"reason": "F144"
+},
+{
+"contract": "skills/<name>/ folder layout (SKILL.md, references/, evals/)",
+"decision": "UnchangedCompatible",
+"locator": "skills/README.md:8",
+"party": "Producer",
+"reason": "F145"
+},
+{
+"contract": "skills/<name>/ folder layout (SKILL.md, references/, evals/)",
+"decision": "UnchangedCompatible",
+"locator": "scripts/pack-skills.sh:32",
+"party": "Consumer",
+"reason": "F146"
+},
+{
+"contract": "skills/<name>/ folder layout (SKILL.md, references/, evals/)",
+"decision": "Migrated",
+"locator": "packages/mcp-core/build/collectServedSkills.ts:1",
+"party": "Consumer",
+"reason": "F147"
+}
+],
+"architectural_tests": [
+{
+"command": "pnpm vitest run packages/mcp-core/src/architecture.test.ts",
+"id": "T1",
+"obligation": "F275",
+"oracle": "packages/mcp-core/src/architecture.test.ts"
+}
+],
+"boundaries": {
+"dependency_direction": "F151",
+"driven_ports": [
+"F149",
+"F150"
+],
+"driving_port": "F148",
+"failures": [
+{
+"condition": "F152",
+"id": "B1",
+"observation": "F153",
+"outcome": "Refusal"
+},
+{
+"condition": "F154",
+"id": "B2",
+"observation": "F155",
+"outcome": "Refusal"
+},
+{
+"condition": "F156",
+"id": "B3",
+"observation": "F157",
+"outcome": "Refusal"
+}
+]
+},
+"claims": [
+{
+"admitted_input": "F211",
+"bypass": "F213",
+"constructor": "collectServedSkills",
+"consumer": "loadLighthouseSkills",
+"harm": "F210",
+"id": "C1",
+"owner": "lighthouseSkillsPlugin",
+"proposition": "F209",
+"public_observation": "F212"
+}
+],
+"closure": [
+{
+"axis": "Safety",
+"basis": "F237",
+"design": "Pass",
+"evidence": [
+"docs/feature/story-6709-skills-over-mcp/design/skillCatalogBuild.qnt"
+],
+"runtime": "DesignedNotBuilt",
+"subject": "F236"
+},
+{
+"axis": "Inhabitation",
+"basis": "F239",
+"design": "Pass",
+"runtime": "DesignedNotBuilt",
+"subject": "F238"
+},
+{
+"axis": "PublicReachability",
+"basis": "F241",
+"design": "Pass",
+"runtime": "DesignedNotBuilt",
+"subject": "F240"
+}
+],
+"constraints": [
+{
+"id": "K1",
+"text": "F107"
+},
+{
+"id": "K2",
+"text": "F108"
+},
+{
+"id": "K3",
+"text": "F109"
+},
+{
+"id": "K4",
+"text": "F110"
+},
+{
+"id": "K5",
+"text": "F111"
+},
+{
+"id": "K6",
+"text": "F112"
+},
+{
+"id": "K7",
+"text": "F113"
+},
+{
+"id": "K8",
+"text": "F28"
+},
+{
+"id": "K9",
+"text": "F76"
+},
+{
+"id": "K10",
+"text": "F30"
+},
+{
+"id": "K11",
+"text": "F31"
+},
+{
+"id": "K12",
+"text": "F77"
+},
+{
+"id": "K13",
+"text": "F78"
+},
+{
+"id": "K14",
+"text": "F79"
+}
+],
+"constructors": [
+{
+"name": "collectServedSkills",
+"signature": "(tree: SkillTree) => SkillBuildOutcome; SkillBuildOutcome = { kind: 'built'; files: Readonly<Record<string, Uint8Array>> } | { kind: 'refused'; problems: readonly { folder: string; message: string }[] }"
+},
+{
+"name": "skillsSwitchOf",
+"signature": "(env: Readonly<Record<string, string | undefined>>) => SkillsSwitch; SkillsSwitch = { readonly served: boolean; readonly warning?: string }"
+},
+{
+"name": "loadLighthouseSkills",
+"signature": "() => Promise<SkillCatalog>"
+},
+{
+"name": "attachLighthouseSkills",
+"signature": "(server: McpServer, catalog: SkillCatalog, skillsSwitch: SkillsSwitch) => void"
+}
+],
+"contract_tests": [
+{
+"command": "pnpm test:built skills/skills.served.built.test.ts",
+"consumer": "packages/mcp-stdio/dist/bin.js (catalog from packages/mcp-core/build/collectServedSkills.ts)",
+"contract": "skills/<name>/ folder layout (SKILL.md, references/, evals/)",
+"id": "T2",
+"obligation": "F276",
+"observation": "F277",
+"oracle": "skills/skills.served.built.test.ts",
+"producer": "scripts/pack-skills.sh"
+}
+],
+"decisions": [
+{
+"id": "D1",
+"text": "F91"
+},
+{
+"id": "D2",
+"text": "F92"
+},
+{
+"id": "D3",
+"text": "F93"
+},
+{
+"id": "D4",
+"text": "F94"
+},
+{
+"id": "D5",
+"text": "F95"
+},
+{
+"id": "D6",
+"text": "F96"
+},
+{
+"id": "D7",
+"text": "F97"
+},
+{
+"id": "D8",
+"text": "F98"
+},
+{
+"id": "D9",
+"text": "F99"
+},
+{
+"id": "D10",
+"text": "F100"
+},
+{
+"id": "D11",
+"text": "F101"
+},
+{
+"id": "D12",
+"text": "F102"
+},
+{
+"id": "D13",
+"text": "F103"
+},
+{
+"id": "D14",
+"text": "F104"
+},
+{
+"id": "D15",
+"text": "F105"
+},
+{
+"id": "D16",
+"text": "F106"
+}
+],
+"equality": [
+{
+"definition": "F170",
+"under": "catalog"
+}
+],
+"impact": [
+{
+"decision": "Changed",
+"kind": "manifest",
+"locator": "packages/mcp-core/package.json:28",
+"reason": "F123"
+},
+{
+"decision": "Changed",
+"kind": "manifest",
+"locator": "packages/mcp-stdio/package.json:35",
+"reason": "F124"
+},
+{
+"decision": "Changed",
+"kind": "manifest",
+"locator": "packages/mcp-http/package.json:35",
+"reason": "F125"
+},
+{
+"decision": "Changed",
+"kind": "manifest",
+"locator": "package.json:14",
+"reason": "F126"
+},
+{
+"decision": "Changed",
+"kind": "lock",
+"locator": "pnpm-lock.yaml:1",
+"reason": "F127"
+},
+{
+"decision": "Changed",
+"kind": "build-config",
+"locator": "packages/mcp-core/tsdown.config.ts:3",
+"reason": "F128"
+},
+{
+"decision": "Changed",
+"kind": "test-config",
+"locator": "vitest.config.ts:3",
+"reason": "F129"
+},
+{
+"decision": "Changed",
+"kind": "test-config",
+"locator": "tsconfig.tests.json:10",
+"reason": "F130"
+},
+{
+"decision": "Changed",
+"kind": "public-interface",
+"locator": "packages/mcp-core/src/index.ts:120",
+"reason": "F131"
+},
+{
+"decision": "Migrated",
+"kind": "implementation",
+"locator": "packages/mcp-core/src/usageDataPort.ts:13",
+"reason": "F132"
+},
+{
+"decision": "Changed",
+"kind": "implementation",
+"locator": "packages/mcp-stdio/src/runtime.ts:1",
+"reason": "F133"
+},
+{
+"decision": "Migrated",
+"kind": "tests",
+"locator": "packages/mcp-stdio/src/serverVersion.test.ts:2",
+"reason": "F134"
+},
+{
+"decision": "Changed",
+"kind": "packaging",
+"locator": "packages/mcp-stdio/mcpb/manifest.json:32",
+"reason": "F135"
+},
+{
+"decision": "UnchangedCompatible",
+"kind": "packaging",
+"locator": "packages/mcp-stdio/mcpb/launcher.cjs:17",
+"reason": "F136"
+},
+{
+"decision": "UnchangedCompatible",
+"kind": "packaging",
+"locator": "packages/mcp-http/Dockerfile:5",
+"reason": "F137"
+},
+{
+"decision": "UnchangedCompatible",
+"kind": "script",
+"locator": "scripts/pack-skills.sh:1",
+"reason": "F138"
+},
+{
+"decision": "UnchangedCompatible",
+"kind": "tests",
+"locator": "skills/skills.drift.test.ts:1",
+"reason": "F139"
+},
+{
+"decision": "Changed",
+"kind": "ci",
+"locator": ".github/workflows/ci.yml:57",
+"reason": "F140"
+},
+{
+"decision": "Changed",
+"kind": "docs",
+"locator": "ARCHITECTURE.md:96",
+"reason": "F141"
+}
+],
+"laws": [
+{
+"evidence": [
+"docs/feature/story-6709-skills-over-mcp/design/skillCatalogBuild.qnt"
+],
+"id": "L1",
+"kind": "Invariant",
+"layer": "Application",
+"owner": "collectServedSkills",
+"statement": "F171",
+"treatment": {
+"falsifier": "F176",
+"generator": {
+"depth_bound": "3",
+"domain": "F172",
+"must_include": [
+"F173"
+],
+"seed_policy": "fast-check default seed, printed on failure",
+"shrinking": "F174",
+"size_bound": "4 folders, 8 files per folder"
+},
+"independent_observation": "F175",
+"kind": "Broad"
+}
+},
+{
+"evidence": [
+"docs/feature/story-6709-skills-over-mcp/design/skillCatalogBuild.qnt"
+],
+"id": "L2",
+"kind": "Invariant",
+"layer": "Application",
+"owner": "collectServedSkills",
+"statement": "F177",
+"treatment": {
+"falsifier": "F181",
+"generator": {
+"depth_bound": "3",
+"domain": "F178",
+"must_include": [
+"F179"
+],
+"seed_policy": "fast-check default seed, printed on failure",
+"shrinking": "F174",
+"size_bound": "4 folders, 8 files per folder"
+},
+"independent_observation": "F180",
+"kind": "Broad"
+}
+},
+{
+"evidence": [
+"docs/feature/story-6709-skills-over-mcp/design/skillCatalogBuild.qnt"
+],
+"id": "L3",
+"kind": "Invariant",
+"layer": "Application",
+"owner": "collectServedSkills",
+"statement": "F182",
+"treatment": {
+"falsifier": "F186",
+"generator": {
+"depth_bound": "2",
+"domain": "F183",
+"must_include": [
+"F184"
+],
+"seed_policy": "fast-check default seed, printed on failure",
+"shrinking": "F174",
+"size_bound": "4 folders"
+},
+"independent_observation": "F185",
+"kind": "Broad"
+}
+},
+{
+"evidence": [
+"skills/skills.served.built.test.ts"
+],
+"id": "L4",
+"kind": "Refinement",
+"layer": "Infrastructure",
+"owner": "collectServedSkills",
+"statement": "F187",
+"treatment": {
+"cases": [
+"F188"
+],
+"kind": "Finite",
+"reason": "F189"
+}
+},
+{
+"evidence": [
+"docs/feature/story-6709-skills-over-mcp/design/skillCatalogBuild.qnt"
+],
+"id": "L5",
+"kind": "Invariant",
+"layer": "Application",
+"owner": "skillsSwitchOf",
+"statement": "F190",
+"treatment": {
+"cases": [
+"F191",
+"F192",
+"F193",
+"F194",
+"F195",
+"F196",
+"F197",
+"F198"
+],
+"kind": "Finite",
+"reason": "F199"
+}
+},
+{
+"evidence": [
+"packages/mcp-core/build/lighthouseSkillsPlugin.ts"
+],
+"id": "L6",
+"kind": "RoundTrip",
+"layer": "Infrastructure",
+"owner": "lighthouseSkillsPlugin",
+"statement": "F200",
+"treatment": {
+"falsifier": "F204",
+"generator": {
+"depth_bound": "1",
+"domain": "F201",
+"must_include": [
+"F202"
+],
+"seed_policy": "fast-check default seed, printed on failure",
+"shrinking": "F174",
+"size_bound": "64 KiB"
+},
+"independent_observation": "F203",
+"kind": "Broad"
+}
+},
+{
+"evidence": [
+"docs/feature/story-6709-skills-over-mcp/design/skillCatalogBuild.qnt"
+],
+"id": "L7",
+"kind": "Invariant",
+"layer": "Application",
+"owner": "attachLighthouseSkills",
+"statement": "F205",
+"treatment": {
+"cases": [
+"F206",
+"F207"
+],
+"kind": "Finite",
+"reason": "F208"
+}
+}
+],
+"models": [
+{
+"assumptions": [
+"F227",
+"F228"
+],
+"atoms": [
+{
+"kind": "Action",
+"name": "collect",
+"site": "packages/mcp-core/build/collectServedSkills.ts",
+"symbol": "collectServedSkills"
+},
+{
+"kind": "Action",
+"name": "skillsServed",
+"site": "packages/mcp-core/src/skillsSwitch.ts",
+"symbol": "skillsSwitchOf"
+},
+{
+"kind": "State",
+"name": "tree",
+"site": "packages/mcp-core/build/readSkillTree.ts",
+"symbol": "SkillTree"
+},
+{
+"kind": "State",
+"name": "outcome",
+"site": "packages/mcp-core/build/collectServedSkills.ts",
+"symbol": "SkillBuildOutcome"
+},
+{
+"kind": "State",
+"name": "announcesSkills",
+"site": "packages/mcp-core/src/lighthouseSkills.ts",
+"symbol": "attachLighthouseSkills"
+},
+{
+"kind": "State",
+"name": "toolsListed",
+"site": "packages/mcp-core/src/index.ts",
+"symbol": "registerMcpTools"
+},
+{
+"kind": "Constant",
+"name": "DESCRIPTION_LIMIT",
+"site": "@modelcontextprotocol/server ext/skills",
+"symbol": "SDK validateSkillEntry 1024"
+}
+],
+"language": "Quint",
+"mutants": [
+{
+"description": "F229",
+"id": "N1",
+"kills": [
+"builtOnlyFromValidFolders"
+]
+},
+{
+"description": "F230",
+"id": "N2",
+"kills": [
+"evalsNeverServed"
+]
+},
+{
+"description": "F231",
+"id": "N3",
+"kills": [
+"everyOtherFileServed"
+]
+},
+{
+"description": "F232",
+"id": "N4",
+"kills": [
+"refusalNamesEveryFaultyFolder"
+]
+},
+{
+"description": "F233",
+"id": "N5",
+"kills": [
+"offAnnouncesNothing"
+]
+},
+{
+"description": "F234",
+"id": "N6",
+"kills": [
+"onWhenNotFalse"
+]
+},
+{
+"description": "F235",
+"id": "N7",
+"kills": [
+"toolsIndependentOfSwitch"
+]
+}
+],
+"path": "docs/feature/story-6709-skills-over-mcp/design/skillCatalogBuild.qnt",
+"properties": [
+{
+"kind": "Invariant",
+"name": "builtOnlyFromValidFolders",
+"site": "packages/mcp-core/build/collectServedSkills.ts",
+"statement": "F220",
+"symbol": "collectServedSkills"
+},
+{
+"kind": "Invariant",
+"name": "evalsNeverServed",
+"site": "packages/mcp-core/build/collectServedSkills.ts",
+"statement": "F221",
+"symbol": "collectServedSkills"
+},
+{
+"kind": "Invariant",
+"name": "everyOtherFileServed",
+"site": "packages/mcp-core/build/collectServedSkills.ts",
+"statement": "F222",
+"symbol": "collectServedSkills"
+},
+{
+"kind": "Invariant",
+"name": "refusalNamesEveryFaultyFolder",
+"site": "packages/mcp-core/build/collectServedSkills.ts",
+"statement": "F223",
+"symbol": "collectServedSkills"
+},
+{
+"kind": "Invariant",
+"name": "offAnnouncesNothing",
+"site": "packages/mcp-core/src/skillsSwitch.ts",
+"statement": "F224",
+"symbol": "skillsSwitchOf"
+},
+{
+"kind": "Invariant",
+"name": "onWhenNotFalse",
+"site": "packages/mcp-core/src/skillsSwitch.ts",
+"statement": "F225",
+"symbol": "skillsSwitchOf"
+},
+{
+"kind": "Invariant",
+"name": "toolsIndependentOfSwitch",
+"site": "packages/mcp-core/src/lighthouseSkills.ts",
+"statement": "F226",
+"symbol": "attachLighthouseSkills"
+}
+]
+}
+],
+"observations": [
+{
+"cannot_distinguish": "F159",
+"description": "F158",
+"result_type": "ListSkillsResult"
+},
+{
+"cannot_distinguish": "F161",
+"description": "F160",
+"result_type": "GetSkillResult"
+},
+{
+"cannot_distinguish": "F163",
+"description": "F162",
+"result_type": "ReadResourceResult"
+},
+{
+"cannot_distinguish": "F165",
+"description": "F164",
+"result_type": "ServerCapabilities"
+},
+{
+"cannot_distinguish": "F167",
+"description": "F166",
+"result_type": "build exit + stderr"
+},
+{
+"cannot_distinguish": "F169",
+"description": "F168",
+"result_type": "ListToolsResult / CallToolResult"
+}
+],
+"reuse": [
+{
+"decision": "Reuse",
+"locator": "packages/mcp-core/src/index.ts:3335",
+"reason": "F114",
+"symbol": "registerMcpTools"
+},
+{
+"decision": "Extend",
+"locator": "packages/mcp-stdio/src/localServer.ts:162",
+"reason": "F115",
+"symbol": "createLocalLighthouseMcpServer"
+},
+{
+"decision": "Extend",
+"locator": "packages/mcp-http/src/bin.ts:478",
+"reason": "F116",
+"symbol": "startMcpHttpServer"
+},
+{
+"decision": "Reuse",
+"locator": "packages/mcp-http/src/bin.ts:296",
+"reason": "F117",
+"symbol": "resolveUsageDataSwitch"
+},
+{
+"decision": "Reuse",
+"locator": "scripts/pack-skills.sh:32",
+"reason": "F118",
+"symbol": "pack_folder"
+},
+{
+"decision": "Reuse",
+"locator": "skills/skills.drift.test.ts:258",
+"reason": "F119",
+"symbol": "frontmatterProblemsOf"
+},
+{
+"decision": "CreateNew",
+"locator": "packages/mcp-core/build/collectServedSkills.ts:1",
+"reason": "F120",
+"symbol": "collectServedSkills"
+},
+{
+"decision": "CreateNew",
+"locator": "packages/mcp-core/src/skillsSwitch.ts:1",
+"reason": "F121",
+"symbol": "skillsSwitchOf"
+},
+{
+"decision": "Replace",
+"locator": "packages/mcp-core/src/index.ts:86",
+"reason": "F122",
+"symbol": "McpServer"
+}
+],
+"risks": [
+{
+"allowed": "F244",
+"forbidden": "F245",
+"id": "Y1",
+"kind": "Stressor",
+"owner": "product-owner",
+"preserved": "F243",
+"residue": "F246",
+"source": "F242"
+},
+{
+"allowed": "F249",
+"forbidden": "F250",
+"id": "Y2",
+"kind": "Stressor",
+"owner": "crafter",
+"preserved": "F248",
+"residue": "F251",
+"source": "F247"
+},
+{
+"allowed": "F249",
+"forbidden": "F254",
+"id": "Y3",
+"kind": "SinglePointOfFailure",
+"owner": "acceptance-designer",
+"preserved": "F253",
+"residue": "F255",
+"source": "F252"
+},
+{
+"allowed": "F258",
+"forbidden": "F259",
+"id": "Y4",
+"kind": "Stressor",
+"owner": "maintainer",
+"preserved": "F257",
+"residue": "F249",
+"source": "F256"
+},
+{
+"allowed": "F262",
+"forbidden": "F263",
+"id": "Y5",
+"kind": "Stressor",
+"owner": "maintainer",
+"preserved": "F261",
+"residue": "F264",
+"source": "F260"
+},
+{
+"allowed": "F267",
+"forbidden": "F268",
+"id": "Y6",
+"kind": "Stressor",
+"owner": "product-owner",
+"preserved": "F266",
+"residue": "F269",
+"source": "F265"
+},
+{
+"allowed": "F272",
+"forbidden": "F273",
+"id": "Y7",
+"kind": "Bypass",
+"owner": "acceptance-designer",
+"preserved": "F271",
+"residue": "F274",
+"source": "F270"
+}
+],
+"states": [
+{
+"kind": "Admitted",
+"state": "F214"
+},
+{
+"kind": "Admitted",
+"state": "F215"
+},
+{
+"kind": "Excluded",
+"state": "F216"
+},
+{
+"kind": "Excluded",
+"state": "F217"
+},
+{
+"kind": "Unknown",
+"owner": "maintainer",
+"state": "F218"
+},
+{
+"kind": "Unknown",
+"owner": "product-owner",
+"state": "F219"
+}
+]
+},
+"slices": {
+"S10": {
+"oracle": "README.md",
+"records": {
+"decisions": [
+"F304"
+],
+"not_applicable": [
+{
+"analysis": "prefactoring",
+"reason": "F305"
+},
+{
+"analysis": "reuse",
+"reason": "F306"
+},
+{
+"analysis": "impact",
+"reason": "F307"
+}
+]
+},
+"targets": [
+{
+"change": "Extend",
+"path": "README.md"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/README.md"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-http/README.md"
+},
+{
+"change": "Extend",
+"path": "skills/README.md"
+}
+],
+"verification": [
+"git diff --stat -- README.md packages/mcp-stdio/README.md packages/mcp-http/README.md skills/README.md"
+]
+},
+"S6": {
+"oracle": "packages/mcp-stdio/src/skills.test.ts",
+"prefactoring": {
+"existing_oracle": "packages/mcp-stdio/src/serverVersion.test.ts",
+"move": "F286",
+"preserved": "F287",
+"verification": [
+"pnpm run ci"
+]
+},
+"public_oracle": {
+"expected": "F284",
+"falsifier": "F285",
+"promises": [
+"P1",
+"P5",
+"P8",
+"P9"
+],
+"stimulus": "F283"
+},
+"records": {
+"decisions": [
+"F288"
+],
+"not_applicable": [
+{
+"analysis": "reuse",
+"reason": "F289"
+},
+{
+"analysis": "impact",
+"reason": "F290"
+}
+]
+},
+"supports": [
+"packages/mcp-core/build/collectServedSkills.test.ts",
+"packages/mcp-stdio/src/skills.built.test.ts",
+"skills/skills.served.built.test.ts",
+"packages/mcp-core/src/architecture.test.ts",
+"vitest.built.config.ts"
+],
+"targets": [
+{
+"change": "Create",
+"path": "packages/mcp-core/build/collectServedSkills.ts"
+},
+{
+"change": "Create",
+"path": "packages/mcp-core/build/readSkillTree.ts"
+},
+{
+"change": "Create",
+"path": "packages/mcp-core/build/lighthouseSkillsPlugin.ts"
+},
+{
+"change": "Create",
+"path": "packages/mcp-core/src/lighthouseSkills.ts"
+},
+{
+"change": "Create",
+"path": "packages/mcp-core/src/virtualLighthouseSkills.d.ts"
+},
+{
+"change": "Create",
+"path": ".changeset/story-6709-skills-over-mcp.md"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-core/src/index.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-core/src/usageDataPort.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-core/tsdown.config.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-core/package.json"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/package.json"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-http/package.json"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-http/src/bin.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/localServer.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/runtime.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/mcpb/manifest.json"
+},
+{
+"change": "Extend",
+"path": "vitest.config.ts"
+},
+{
+"change": "Extend",
+"path": "tsconfig.tests.json"
+},
+{
+"change": "Extend",
+"path": "package.json"
+},
+{
+"change": "Extend",
+"path": "pnpm-lock.yaml"
+},
+{
+"change": "Extend",
+"path": ".github/workflows/ci.yml"
+},
+{
+"change": "Extend",
+"path": "skills/lighthouse/SKILL.md"
+},
+{
+"change": "Extend",
+"path": "ARCHITECTURE.md"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/serverVersion.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/localServer.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/usageData.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/staleness.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/reports.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/reportsAcrossOwners.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/bin.insecure-fetch.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-http/src/bin.passthrough.e2e.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-http/src/answerSummaries.e2e.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-http/src/serverVersion.e2e.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-http/src/refinementVotes.e2e.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-http/src/usageData.e2e.test.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-http/src/reports.e2e.test.ts"
+}
+],
+"verification": [
+"pnpm vitest run packages/mcp-stdio/src/skills.test.ts",
+"pnpm vitest run packages/mcp-core/build/collectServedSkills.test.ts packages/mcp-core/src/architecture.test.ts",
+"pnpm build",
+"pnpm test:built packages/mcp-stdio/src/skills.built.test.ts skills/skills.served.built.test.ts"
+]
+},
+"S7": {
+"oracle": "packages/mcp-core/build/lighthouseSkillsPlugin.test.ts",
+"public_oracle": {
+"expected": "F279",
+"falsifier": "F280",
+"promises": [
+"P2"
+],
+"stimulus": "F278"
+},
+"records": {
+"not_applicable": [
+{
+"analysis": "prefactoring",
+"reason": "F281"
+},
+{
+"analysis": "reuse",
+"reason": "F282"
+},
+{
+"analysis": "impact",
+"reason": "F282"
+}
+]
+},
+"verification": [
+"pnpm vitest run packages/mcp-core/build/lighthouseSkillsPlugin.test.ts"
+]
+},
+"S8": {
+"oracle": "packages/mcp-stdio/src/skillsSwitch.test.ts",
+"public_oracle": {
+"expected": "F292",
+"falsifier": "F293",
+"promises": [
+"P4",
+"P10"
+],
+"stimulus": "F291"
+},
+"records": {
+"not_applicable": [
+{
+"analysis": "prefactoring",
+"reason": "F294"
+},
+{
+"analysis": "reuse",
+"reason": "F295"
+},
+{
+"analysis": "impact",
+"reason": "F296"
+}
+]
+},
+"supports": [
+"packages/mcp-core/src/skillsSwitch.test.ts"
+],
+"targets": [
+{
+"change": "Create",
+"path": "packages/mcp-core/src/skillsSwitch.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-core/src/lighthouseSkills.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-core/src/index.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/localServer.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/src/runtime.ts"
+},
+{
+"change": "Extend",
+"path": ".changeset/story-6709-skills-over-mcp.md"
+}
+],
+"verification": [
+"pnpm vitest run packages/mcp-stdio/src/skillsSwitch.test.ts packages/mcp-core/src/skillsSwitch.test.ts"
+]
+},
+"S9": {
+"oracle": "packages/mcp-http/src/skills.e2e.test.ts",
+"public_oracle": {
+"expected": "F298",
+"falsifier": "F299",
+"promises": [
+"P3",
+"P5",
+"P6"
+],
+"stimulus": "F297"
+},
+"records": {
+"decisions": [
+"F300"
+],
+"not_applicable": [
+{
+"analysis": "prefactoring",
+"reason": "F301"
+},
+{
+"analysis": "reuse",
+"reason": "F302"
+},
+{
+"analysis": "impact",
+"reason": "F303"
+}
+]
+},
+"supports": [
+"packages/mcp-http/src/skills.built.test.ts",
+"packages/mcp-stdio/src/skills.mcpb.built.test.ts"
+],
+"targets": [
+{
+"change": "Extend",
+"path": "packages/mcp-http/src/bin.ts"
+},
+{
+"change": "Extend",
+"path": "packages/mcp-stdio/mcpb/manifest.json"
+},
+{
+"change": "Extend",
+"path": ".github/workflows/ci.yml"
+},
+{
+"change": "Extend",
+"path": ".changeset/story-6709-skills-over-mcp.md"
+}
+],
+"verification": [
+"pnpm vitest run packages/mcp-http/src/skills.e2e.test.ts",
+"pnpm build",
+"pnpm test:built packages/mcp-http/src/skills.built.test.ts packages/mcp-stdio/src/skills.mcpb.built.test.ts",
+"docker build -f packages/mcp-http/Dockerfile -t mcp-http:skills .",
+"docker run -d --rm --name mcp-http-skills -p 3333:3333 -e LIGHTHOUSE_URL=http://127.0.0.1:5000 -e HOST=0.0.0.0 mcp-http:skills",
+"env LIGHTHOUSE_MCP_HTTP_URL=http://127.0.0.1:3333 pnpm test:built packages/mcp-http/src/skills.built.test.ts",
+"docker stop mcp-http-skills",
+"bash scripts/pack-skills.sh /tmp/lighthouse-skill-zips-6709",
+"test -f /tmp/lighthouse-skill-zips-6709/lighthouse-skill.zip",
+"test -f /tmp/lighthouse-skill-zips-6709/lighthouse-refinement-skill.zip",
+"test -f /tmp/lighthouse-skill-zips-6709/lighthouse-daily-flow-review-skill.zip",
+"test -f /tmp/lighthouse-skill-zips-6709/lighthouse-reports-skill.zip"
+]
+}
+}
+},
+"facts": {
+"F1": "ADO #6709. Original: 'https://modelcontextprotocol.io/community/working-groups/skills-over-mcp — maybe a new/better way to distribute the Lighthouse skills?' Maintainer, 2026-11-29: 'we only want to do if this is a standard' / 'solve as part of this story ... it's ok to have a major upgrade. important for this: we have more than one skill, and we probably add more over time, so it should account for that'",
+"F10": "A skill's evals folder is never served",
+"F100": "Open item, approval again in Claude Code after a skill changes: this is host behaviour that the design cannot check. The design guarantees the digests change only when the bytes change. It stays open; owner: the maintainer, who checks it by hand in Claude Code on the first release where a skill changed.",
+"F101": "Open item, the spec limits of 512 files and 16 MiB per skill: the SDK enforces them (a warning, or an error under strict) unless told otherwise. Scope says no new build limit, so the build passes limits of Infinity. Today the largest served skill is 5 files and about 100 KB. A host may decline a skill beyond the limits; that stays a residual risk owned by the product owner.",
+"F102": "SDK v2 upgrade (S6 prefactoring): @modelcontextprotocol/sdk is replaced by @modelcontextprotocol/server 2.4.0 in mcp-core, mcp-stdio and mcp-http, @modelcontextprotocol/node 2.x in mcp-http (createMcpHandler plus toNodeHandler, keeping the node:http server, its /health, OAuth metadata and 401 routes, and one McpServer per request), and @modelcontextprotocol/client 2.4.0 as a dev dependency for tests. stdio uses serveStdio(factory), which serves 2025-era clients by default (legacy: 'serve'). zod moves to ^4.2. The MCPB manifest's node compatibility moves from >=18 to >=20, the SDK's engine floor.",
+"F103": "Built tests: a new root script 'pnpm test:built' runs vitest with vitest.built.config.ts over *.built.test.ts, against the built dist (no aliases, no plugin). 'pnpm run ci' runs it after build, and the CI verify job runs it after its Build step. These are the only checks that the skill bytes really reach dist/bin.js, dist/mcpb-runtime.cjs and the container.",
+"F104": "Formal verification: Quint model docs/feature/story-6709-skills-over-mcp/design/skillCatalogBuild.qnt covers the build decision (refuse every faulty folder at once, or serve every non-evals file of only valid folders) and the off switch (only false turns the extension off; tools never depend on it). quint run checked all seven invariants and each failed on its own mutant. The DISCUSS proposal 'Quint not relevant' is changed: these pure-function laws are claims and are checked. No model for serving over the wire: the SDK's skills/list, skills/get and resources/read have no shared state, multi-step protocol, concurrency or crash window in this design (the catalog is immutable after start); examples through the public port cover them. No liveness claim: nothing waits for another actor; each request is answered synchronously from an immutable catalog.",
+"F105": "No user interface in this feature, so the loading look and failure look rule does not apply.",
+"F106": "Second stressor walk over the finished design: (1) two processes in one container (impossible here: one process per container); (2) a skill file with CRLF line endings: bytes are kept as is, digest matches the zip; (3) a dotfile in a skill folder: zip -r packs it, the SDK walk skips names that start with '.', so the parity contract test would fail; collectServedSkills refuses a dotfile with the folder named, keeping zip and served equal; (4) a symlink in a skill folder: the in-memory record holds bytes only, so no symlink reaches the SDK; (5) node 18 user of MCPB: the manifest now says >=20, so the host refuses the install instead of a crash at start. Walkthrough only, not execution.",
+"F107": "No bound on the number of skills or on a skill's size: none in the authority; the build passes size limits of Infinity (see the limits decision).",
+"F108": "LIGHTHOUSE_SKILLS_ENABLED is a boolean: unset means true; only false turns skills off (Decision 6). Unknown values: on, with a warning (design choice, no authority bound).",
+"F109": "pack-skills.sh, the zip names and the release assets stay unchanged (Decision 3); the CI check that every skill zip exists keeps passing.",
+"F11": "A skill folder holds SKILL.md, references and an evals folder",
+"F110": "Nothing under a skill's evals/ is ever served (P8).",
+"F111": "The build fails, naming the folder, for a folder under skills/ with no SKILL.md or a frontmatter name that is not the folder name (P9); DEVIATION (wider): also for a name or description the SDK refuses, and for a dotfile inside a skill folder.",
+"F112": "Node >=20 for the three MCP packages and the MCPB bundle (SDK v2 engine floor); the repo root already requires >=22.",
+"F113": "Existing MCP tools keep their names, descriptions, input schemas, annotations and answers (P5).",
+"F114": "Tools are registered exactly as today; skills attach beside it, so the tool path stays unchanged (P5).",
+"F115": "The stdio server factory already owns McpServer creation and env; it gains the skills attach and the switch.",
+"F116": "Already builds one McpServer per request; the per-request server gains the attach of the one process-wide catalog.",
+"F117": "Its { on, warning } shape and its never-stop-on-a-typo rule are the model for SkillsSwitch; the rule itself decides a different fact (usage data, default off), so skillsSwitchOf is a new owner, not a shared one.",
+"F118": "Stays the zip owner, unchanged (Decision 3), and is the producer the parity contract test compares against.",
+"F119": "Test-only check, left unchanged; not used as the build owner because it lives in a test file and keeps a legacy skill/ fallback.",
+"F12": "An MCP client reads the files of that skill",
+"F120": "No TypeScript code decides the folder rules for a build today; the only owners are a bash script that must stay unchanged and a test.",
+"F121": "No setting for skills exists; both transports need the same rule, so it lives once in mcp-core as a pure function over the env record.",
+"F122": "The v1 McpServer (@modelcontextprotocol/sdk 1.x) has no Skills extension; it is replaced by @modelcontextprotocol/server 2.4.0's McpServer, whose SkillsExtension and memorySkillFiles (read in the published 2.4.0 package) serve SEP-2640 and are reused as they are. SDK loadSkills (disk at run time) is not used: Decision 1.",
+"F123": "sdk ^1.26 replaced by @modelcontextprotocol/server 2.4.0; zod ^4.2.",
+"F124": "sdk replaced by @modelcontextprotocol/server 2.4.0.",
+"F125": "sdk replaced by @modelcontextprotocol/server 2.4.0 and @modelcontextprotocol/node.",
+"F126": "Adds test:built, adds it to ci after build; dev dependency @modelcontextprotocol/client 2.4.0.",
+"F127": "New SDK packages.",
+"F128": "Registers lighthouseSkillsPlugin.",
+"F129": "Registers lighthouseSkillsPlugin so tests resolve virtual:lighthouse-skills.",
+"F130": "Includes packages/*/build/**/*.ts and vitest.built.config.ts.",
+"F131": "Exports loadLighthouseSkills, attachLighthouseSkills, skillsSwitchOf, SkillsSwitch; type imports move to @modelcontextprotocol/server.",
+"F132": "Elicitation types imported from @modelcontextprotocol/server.",
+"F133": "serveStdio(factory) instead of StdioServerTransport; prints the switch warning to stderr.",
+"F134": "All existing stdio and http tests that import @modelcontextprotocol/sdk (13 files: stdio localServer, usageData, staleness, reports, reportsAcrossOwners, serverVersion, bin.insecure-fetch; http passthrough, answerSummaries, serverVersion, refinementVotes, usageData, reports e2e) move to @modelcontextprotocol/client and v2 transports; assertions unchanged.",
+"F135": "node >=20; S9 forwards LIGHTHOUSE_SKILLS_ENABLED from a boolean user_config.",
+"F136": "Still requires mcpb-runtime.cjs, which now carries the skills.",
+"F137": "Copies mcp-core/dist, which carries the skills; base node:26.",
+"F138": "Decision 3.",
+"F139": "Reads skills/ directly; unaffected by the build plugin.",
+"F14": "A broken skill folder stops the build",
+"F140": "Runs pnpm test:built after Build; S9 adds the container skills check; the zip check is unchanged.",
+"F141": "Section 6 and the skills paragraph say the servers serve the skills built in at build time, and the v2 transport wiring.",
+"F142": "Moves to SDK v2; still serves 2025-era clients (legacy serve) and adds the skills extension.",
+"F143": "Moves to createMcpHandler with stateless legacy fallback; per-request server kept.",
+"F144": "Hosts (Claude, Claude Code, VS Code, Cursor) keep the tools; hosts without the extension ignore it.",
+"F145": "Layout unchanged; only the lighthouse description gets shorter.",
+"F146": "Unchanged zip packer.",
+"F147": "New consumer with the same rules; parity contract test.",
+"F148": "MCP over stdio (runMcpStdioRuntime / dist/bin.js / dist/mcpb-runtime.cjs) and MCP over Streamable HTTP (startMcpHttpServer / mcp-http dist/bin.js / container); methods skills/list, skills/get, resources/read, tools/list, and the initialize/discover capability answer",
+"F149": "Build-time file system read of skills/ (readSkillTree, build shell only)",
+"F15": "A folder under skills/ has no SKILL.md, or its frontmatter name is not the folder name",
+"F150": "Lighthouse REST API through createClient (unchanged)",
+"F151": "transports (mcp-stdio, mcp-http) -> mcp-core (lighthouseSkills, skillsSwitch, registerMcpTools) -> @modelcontextprotocol/server and client; build/lighthouseSkillsPlugin -> build/collectServedSkills (pure) <- build/readSkillTree (fs shell); mcp-core src never imports build/",
+"F152": "A skill folder has no SKILL.md, a wrong name, a refused description or a dotfile",
+"F153": "Build (tsdown) and every test importing mcp-core fail with one message listing each folder and fault",
+"F154": "LIGHTHOUSE_SKILLS_ENABLED holds a value other than true or false",
+"F155": "Skills stay on; stderr (stdio) or the start log (http) names the value and the accepted values",
+"F156": "The SDK refuses the catalog at start (unreachable after the build check)",
+"F157": "Server exits 1 with the SkillCatalogError problems on stderr",
+"F158": "skills/list: the served skills (name, description, SKILL.md URI)",
+"F159": "file bytes and references",
+"F16": "The server is built",
+"F160": "skills/get per skill: its resource manifest (URI, size, sha256 digest)",
+"F161": "content beyond its digest",
+"F162": "resources/read skill://<name>/<path>: the file content, or a not-found error",
+"F163": "how the bytes were stored in the bundle",
+"F164": "The server's announced capabilities: extensions contains io.modelcontextprotocol/skills or not",
+"F165": "which skills are served",
+"F166": "The build: exit status and the message naming every faulty folder",
+"F167": "which build step found it",
+"F168": "tools/list and tool call answers",
+"F169": "the SDK version",
+"F170": "Two catalogs are equal when they serve the same set of (skill URI, file URI, size, sha256) and the same name and description per skill.",
+"F171": "No file under a skill's evals/ is served, for every skill tree",
+"F172": "skill trees: 0-4 folders with lowercase-hyphen names; per folder SKILL.md present or not, name matching or not, references/*.md 0-3, evals/ files 0-3 at depth 1-2",
+"F173": "a folder whose only extra file is evals/cases.json",
+"F174": "fast-check integrated shrinking",
+"F175": "Every key of the built record is checked to have no path segment 'evals' directly under the folder",
+"F176": "collectServedSkills that copies the whole folder",
+"F177": "When the build succeeds, the served files are exactly the folder files minus evals/",
+"F178": "valid skill trees as above",
+"F179": "a folder with references/ and evals/",
+"F18": "Skills off announces no skills",
+"F180": "Expected set computed from the generated tree by filtering paths, not by calling the collector",
+"F181": "collector that keeps only SKILL.md",
+"F182": "A refused build names every faulty folder at once, and only those",
+"F183": "skill trees with 0-4 faulty folders (no SKILL.md, wrong name, dotfile)",
+"F184": "two faulty folders with different faults",
+"F185": "The set of folders in problems equals the faulty set the generator built",
+"F186": "collector that stops at the first faulty folder",
+"F187": "The served files of each skill equal its zip from the same commit, path and bytes",
+"F188": "every folder under skills/ at the commit under test",
+"F189": "The domain is the repository's own finite set of skill folders; the zips are produced by the real pack-skills.sh",
+"F190": "LIGHTHOUSE_SKILLS_ENABLED: only false (trimmed, any case) turns skills off; unset, empty and true serve; other values serve with a warning naming the value",
+"F191": "unset",
+"F192": "empty",
+"F193": "true",
+"F194": "TRUE",
+"F195": "false",
+"F196": " False ",
+"F197": "0",
+"F198": "off",
+"F199": "Closed set of meaningful value classes",
+"F2": "An assistant connected to the Lighthouse MCP server gets every Lighthouse skill of that server's version through the official MCP Skills extension (SEP-2640), with no download or setup per skill; a new skill folder is served with no code change.",
+"F20": "An MCP client connects and asks what the server supports",
+"F200": "A served file's digest is the sha256 of its repository bytes, so rebuilding unchanged skills gives the same digests",
+"F201": "byte arrays 0-64 KiB, including CRLF, NUL and invalid UTF-8",
+"F202": "a file with CRLF line endings",
+"F203": "Decode the emitted base64 and compare bytes; node:crypto sha256 of the input equals the skills/get digest",
+"F204": "plugin that emits text through a UTF-8 string round trip",
+"F205": "tools/list is the same with skills on and off",
+"F206": "switch on",
+"F207": "switch off",
+"F208": "Two-valued switch",
+"F209": "No server bundle can serve a skill folder that breaks pack-skills.sh's rules or the SDK's spec rules",
+"F21": "The server announces no skills extension and lists no skills, and its tools still work",
+"F210": "An assistant loads a skill under a wrong name, with eval files, or the server fails at start",
+"F211": "skills/<name>/ folders at build time",
+"F212": "build fails naming the folder; skills/list of a built server",
+"F213": "Someone hand-edits dist; a test that attaches SkillsExtension with its own files (no production path); the runtime strict load stays as the second check",
+"F214": "Skills served: extension announced, every skill listed",
+"F215": "Skills off: no extension announced, skills/list method not found, tools work",
+"F216": "A bundle with a skill that breaks the folder or spec rules",
+"F217": "An evals/ file served",
+"F218": "Whether a host asks the user to approve a changed skill again",
+"F219": "Which hosts load skills over MCP today (Product open item)",
+"F22": "Serving every skills/<name>/ folder through the MCP Skills extension from mcp-core, over stdio, the MCPB bundle and mcp-http (npm and container), with skill text built in at build time.",
+"F220": "A built catalog holds only folders with SKILL.md, a matching name and a description of 1-1024 characters",
+"F221": "No served pair is a file under evals/",
+"F222": "When the build succeeds every non-evals file of every folder is served",
+"F223": "A refusal names exactly the faulty folders, all at once",
+"F224": "LIGHTHOUSE_SKILLS_ENABLED=false (any case) announces no skills extension",
+"F225": "Any other value, or unset, announces the extension when the build succeeded",
+"F226": "The tools are listed whatever the switch says",
+"F227": "Two folders and three file kinds per folder; description lengths 0, 1, 1024, 1025; switch values unset, true, false, FALSE, garbage. The bound covers every rule combination; folder count adds no new interaction because the rules are per folder.",
+"F228": "The tree is fixed for one build; no concurrency or crash window exists.",
+"F229": "folderIsValid drops the name check",
+"F23": "The upgrade of mcp-core, mcp-stdio and mcp-http to the MCP TypeScript SDK v2 (a major upgrade is accepted), with the existing tools unchanged.",
+"F230": "served set keeps evals",
+"F231": "served set also drops references",
+"F232": "refusal names only folder a",
+"F233": "switch compares case-sensitively, so FALSE serves",
+"F234": "switch serves only on the exact value true",
+"F235": "tools registered only when skills are served",
+"F236": "build refusal and served-file set",
+"F237": "Quint invariants with mutant kills; the law tests are ATD's",
+"F238": "served catalog",
+"F239": "The four current folders pass the rules once the lighthouse description is at most 1024 characters (measured 1098, 982, 927, 631)",
+"F240": "skills over stdio, MCPB and http",
+"F241": "skills/ -> lighthouseSkillsPlugin -> virtual:lighthouse-skills -> loadLighthouseSkills -> attachLighthouseSkills -> createLocalLighthouseMcpServer / startMcpHttpServer -> skills/list",
+"F242": "Assumption: hosts support the skills extension",
+"F243": "Tools; zips on the release",
+"F244": "Host ignores the extension",
+"F245": "Tools break for a host without it",
+"F246": "Users of such hosts keep installing zips",
+"F247": "Assumption: SDK v2 serves 2025-era clients like v1",
+"F248": "Every existing tool answer",
+"F249": "None",
+"F250": "A host that worked on 1.x cannot connect",
+"F251": "Covered by the migrated existing suite over in-memory and HTTP transports; hosts not tried by hand",
+"F252": "The plugin is wired in tsdown.config.ts",
+"F253": "Build fails if the virtual module is unresolved",
+"F254": "A dist with no skills",
+"F255": "pnpm test:built observes the built bins",
+"F256": "Assumption: a future description stays within 1024 characters",
+"F257": "No server ships with the skill dropped",
+"F258": "Build fails naming the folder",
+"F259": "Silent skip",
+"F26": "Operator or user added skills (a folder the operator supplies): not possible with built-in skills; the maintainer chose build-time skills.",
+"F260": "Assumption: hosts keep approvals across skill changes",
+"F261": "Digests change only with bytes",
+"F262": "Host asks again",
+"F263": "Digest change without a byte change",
+"F264": "Unknown host behaviour",
+"F265": "Assumption: skills stay under 512 files and 16 MiB",
+"F266": "Served as is",
+"F267": "Host declines a large skill",
+"F268": "Build silently drops it",
+"F269": "No build limit by scope",
+"F27": "Changes to pack-skills.sh, the zip names or the release assets; code that detects or removes an installed zip (docs only); any Lighthouse API, RBAC, UI or bounded-context change; the lh CLI.",
+"F270": "Test code may attach SkillsExtension with its own files",
+"F271": "Production attaches only loadLighthouseSkills' catalog",
+"F272": "Test-only catalogs",
+"F273": "Production path with another catalog",
+"F274": "Architectural test confines the SDK skills import to lighthouseSkills.ts",
+"F275": "mcp-core production source (packages/mcp-core/src, every file, including ones added later) reads no process.env, imports no node:fs and does not import packages/mcp-core/build/; only transports read the environment and only the build shell reads skills/.",
+"F276": "The files a built server serves for each skill are exactly the entries of that skill's zip from the same commit, byte for byte.",
+"F277": "For every skill: the set of relative paths from skills/get resources equals unzip -Z1 of <name>-skill.zip, and resources/read bytes equal the unzipped bytes; a missing zip or a missing zip/unzip tool fails the test with its name.",
+"F278": "The test copies skills/ to a temp root, adds skills/lighthouse-new/ with a valid SKILL.md and a references file, runs tsdown's build() API on a one-line entry that imports virtual:lighthouse-skills with lighthouseSkillsPlugin(tempRoot), loads the output, attaches it to an McpServer and lists skills with an in-memory MCP client",
+"F279": "skills/list holds every folder of the temp root, lighthouse-new included, and its files read back byte-equal; no source file outside the temp root was changed",
+"F28": "Decision 1 (maintainer): the server gets the skills built in at build time. A build step collects every skills/<name>/ folder into the server code; npm, MCPB and container need no extra files; users cannot add their own skills.",
+"F280": "A plugin that lists folder names from a fixed table, or reads skills/ instead of its root",
+"F281": "No production file changes in S7: the S6 plugin already takes its skills root; S7 adds only its oracle.",
+"F282": "No code target.",
+"F283": "An MCP client (@modelcontextprotocol/client) connects to runMcpStdioRuntime({ LIGHTHOUSE_URL }) over the stdio transport given to serveStdio as an in-memory pair, calls skills/list, skills/get for each skill, resources/read for each listed file, tools/list, and resources/read skill://lighthouse/evals/cases.json. Second: collectServedSkills on fixture trees with a folder lacking SKILL.md and a folder named apart from its frontmatter. Built: the same client over a real stdio pipe to node packages/mcp-stdio/dist/bin.js.",
+"F284": "Skill names equal the folder names under skills/ (read with readdirSync in the test); each skill's file paths equal its folder's files minus evals/ and the bytes equal readFileSync; the evals read is a not-found error; tool names equal createMcpCoreRuntime(...).listTools(); the fixtures give a refusal naming both folders; the built bin serves the same names",
+"F285": "A server with no attach (skills/list method not found), a collector that keeps evals/, or a dist built without the plugin",
+"F286": "L5: upgrade mcp-core, mcp-stdio and mcp-http from @modelcontextprotocol/sdk 1.x to @modelcontextprotocol/server 2.4.0 (+ @modelcontextprotocol/node for http, client 2.4.0 for tests) in its own refactor commit before any skill code; existing tests change only their SDK imports and transport wiring, never an assertion. Makes the follow-up (attach the SkillsExtension) possible: it exists only in v2.",
+"F287": "Every existing tool's name, schema, annotations and answer; server name and version; usage-data elicitation; the stdio and http start-up messages",
+"F288": "Per-file prefactoring decisions. packages/mcp-core/src/index.ts: holds many types (split candidate); not-applicable in this slice, because S6 only changes its SDK import and adds export lines, and splitting a 3,378-line file is a separate improvement item. packages/mcp-http/src/bin.ts: several types (UsageDataSwitch, handles); not-applicable, S6 and S9 change only the server factory and transport lines. packages/mcp-stdio/src/localServer.ts: one exported function and one type; not-applicable. mcp-core/usageDataPort.ts: types of one concern; not-applicable, import change only. New files hold one function or one type each. Manifests, configs, workflow and Markdown: not-applicable, no types.",
+"F289": "Each S6 target is covered by a shared reuse row (SDK Replace, registerMcpTools Reuse, createLocalLighthouseMcpServer and startMcpHttpServer Extend, collectServedSkills CreateNew, pack_folder Reuse); the other targets are manifests, configs, migrated tests, docs and the changeset, which decide no business rule.",
+"F290": "The full impact closure for S6 is in the shared impact rows (three manifests, root package.json, lock, tsdown and vitest config, tsconfig.tests, mcp-core index exports, usageDataPort, stdio runtime, the 13 migrated SDK tests, MCPB manifest, ci.yml, ARCHITECTURE.md; launcher, Dockerfile, pack-skills.sh and drift test unchanged). New files have no consumer before this slice.",
+"F291": "An MCP client connects to runMcpStdioRuntime over the in-memory stdio pair three times: env without LIGHTHOUSE_SKILLS_ENABLED, with LIGHTHOUSE_SKILLS_ENABLED=false, and with LIGHTHOUSE_SKILLS_ENABLED=maybe; each time it reads the server capabilities, calls skills/list and tools/list. skillsSwitchOf is called on the finite value table.",
+"F292": "Unset: io.modelcontextprotocol/skills announced and skills listed. false: no such extension, skills/list answers method not found, tools/list unchanged. maybe: skills served and stderr names 'maybe' and the values true and false. The table matches the switch law.",
+"F293": "Off still announcing the extension, off removing tools, or an unknown value turning skills off silently",
+"F294": "Per file: skillsSwitch.ts is new (one function, one type); lighthouseSkills.ts was created in S6 with one concern; index.ts adds export lines only (split not in scope, see S6); localServer.ts holds one function and one type; runtime.ts one function. Nothing to move.",
+"F295": "Covered by the shared reuse rows for skillsSwitchOf, createLocalLighthouseMcpServer and registerMcpTools.",
+"F296": "skillsSwitch.ts is new; index.ts gains exports (shared public-interface row); localServer.ts and runtime.ts change only inside the stdio factory and start (shared rows); the changeset is release metadata.",
+"F297": "An MCP client over Streamable HTTP to startMcpHttpServer (in process), to node packages/mcp-http/dist/bin.js, and to the built container (LIGHTHOUSE_MCP_HTTP_URL points the built test at it); and a client over a stdio pipe to node packages/mcp-stdio/dist/mcpb-runtime.cjs. Each lists skills, reads their files and lists tools; the http server is also started with LIGHTHOUSE_SKILLS_ENABLED=false. CI then runs the unchanged zip check.",
+"F298": "Every path serves the same skill names and byte-equal files as the stdio server, no evals/ file, the same tool names as createMcpCoreRuntime(...).listTools(); off over http announces no extension; the four zips exist",
+"F299": "mcp-http not attaching the catalog, an MCPB bundle built without the plugin, or a container without the skills",
+"F30": "Decision 3 (maintainer): keep the zips. pack-skills.sh and the release assets stay unchanged; docs say which hosts get skills over MCP and which still need the zip.",
+"F300": "mcp-http loads the catalog once per process in startMcpHttpServer and attaches it to every per-request McpServer (SkillsExtension serves any number of servers); skillsSwitchOf(env) runs in runMcpHttpRuntime and its warning goes to writeError. The MCPB manifest gains a boolean user_config skills_enabled (default true) forwarded as LIGHTHOUSE_SKILLS_ENABLED, because an MCPB host passes only the env its manifest names.",
+"F301": "Per file: bin.ts (several types) changes only its server factory and start log, split not in scope; manifest.json, ci.yml and the changeset hold no types.",
+"F302": "Covered by the shared startMcpHttpServer Extend row; manifest.json, ci.yml and the changeset decide no rule.",
+"F303": "Covered by the shared rows for mcp-http bin (agreement), MCPB manifest and ci.yml; the changeset is release metadata.",
+"F304": "Prose-only slice, no oracle: verified by review and EXAMINE. Targets in this repository: README.md (which hosts get skills over MCP, remove an installed zip in such a host, LIGHTHOUSE_SKILLS_ENABLED=false), packages/mcp-stdio/README.md and packages/mcp-http/README.md (the setting), skills/README.md (the servers serve every folder built in). The Lighthouse docs page on AI integration and the website line live in the Lighthouse and website repositories, outside this working directory; the host owns those edits in the same feature. Precondition: the Product open item (verified host list) is closed before S10 starts.",
+"F305": "Markdown only; no types.",
+"F306": "Prose only.",
+"F307": "Prose only; no consumer.",
+"F31": "Decision 4 (maintainer): a user with a skill zip installed who also gets it from the server is told by the install docs to remove the zip in a host with skills over MCP. No code.",
+"F40": "not supplied",
+"F42": "The assistant follows the skills that match the running server version; a user with an old zip removes it",
+"F44": "The assistant gets the skills of the running server version with no per-skill setup.",
+"F46": "More skills can be added over time at no code cost.",
+"F48": "A user or operator can turn the served skills off.",
+"F5": "The skills are served over stdio (npm package), the MCPB bundle, and mcp-http (npm package and container).",
+"F50": "Every way to run the server serves the skills; hosts without skills over MCP keep the zips.",
+"F52": "A user knows which hosts load skills from the server and what to remove.",
+"F53": "An assistant connected to the Lighthouse MCP server lists and reads every Lighthouse skill of that server's version, with no download or setup per skill.",
+"F54": "Host, DISCUSS revision round 1 (reviewer finding N-5)",
+"F55": "Plain wording; protocol method names move to the slice observation.",
+"F56": "A new skill folder under skills/ is served in the next build, with no code change to the server, so the set of served skills can grow over time.",
+"F57": "Host, DISCUSS revision round 1 (reviewer finding N-4)",
+"F58": "A new folder is served only after the next build; say so.",
+"F59": "Skills are served by default. Setting LIGHTHOUSE_SKILLS_ENABLED=false turns them off; when the setting is unset, skills are on.",
+"F60": "Maintainer decision 6, 2026-11-29",
+"F61": "The off setting name is now confirmed.",
+"F62": "The per-skill zips stay on the release unchanged, for hosts without skills over MCP. The existing CI check that every skill zip exists shows it.",
+"F63": "Host, DISCUSS revision round 1 (reviewer finding B-4)",
+"F64": "Name the observable check for the zips.",
+"F65": "P7a: The clients README tells a reader which hosts get skills over MCP. It tells a user with an installed skill zip to remove it in such a host. It names the setting LIGHTHOUSE_SKILLS_ENABLED=false.",
+"F66": "Host, DISCUSS revision round 1 (reviewer finding B-1)",
+"F67": "P7 split into P7a (clients README) and P7b (Lighthouse docs page and website line); both stay in this feature.",
+"F68": "The client sees SKILL.md and the references, and no file from evals/. Source: existing scripts/pack-skills.sh contract; not a maintainer request.",
+"F69": "Host, DISCUSS revision round 1 (reviewer finding N-8)",
+"F7": "The existing MCP tools behave as before after the upgrade to the MCP TypeScript SDK v2.",
+"F70": "Add the source of the scenario.",
+"F71": "The build fails and names the folder; no server with a wrong skill is produced. Source: existing scripts/pack-skills.sh contract; not a maintainer request.",
+"F72": "LIGHTHOUSE_SKILLS_ENABLED=false is set",
+"F73": "P7b: The Lighthouse docs page on AI integration (Lighthouse repository) tells a reader which hosts get skills over MCP, to remove an installed zip in such a host, and the setting name LIGHTHOUSE_SKILLS_ENABLED=false. The Lighthouse page of the website has one line in Agent Skills saying which hosts load the skills from the MCP server, with zips for other hosts. The host list is verified first (see the open question).",
+"F74": "Build checks equal to pack-skills.sh: SKILL.md at the folder root, frontmatter name equal to folder name, evals/ left out. Source: existing scripts/pack-skills.sh contract; not a maintainer request. No new build limits.",
+"F75": "On by default, one off setting (LIGHTHOUSE_SKILLS_ENABLED=false); docs in the clients README and the Lighthouse docs page on AI integration (Lighthouse repository), and one website line in the Agent Skills section (website repository). All three are in this feature.",
+"F76": "Decision 2 (maintainer): skills are served by default; one setting turns them off. The name is in decision 6.",
+"F77": "Decision 5 (maintainer, answer 'Yes, a line in Agent Skills'): one line on the website Lighthouse page, in the Agent Skills section, saying which hosts load the skills from the MCP server, with zips for other hosts. The option description the maintainer chose named Claude, Claude Code and VS Code; that host list is host-reported beta support and is an open question below.",
+"F78": "Maintainer, in chat, verbatim: 'we only want to do if this is a standard' / 'it's ok to have a major upgrade' / 'we have more than one skill, and we probably add more over time, so it should account for that'. Evidence note (desk, not maintainer words): SEP-2640 is Final.",
+"F79": "Decision 6 (maintainer): the off setting is LIGHTHOUSE_SKILLS_ENABLED=false. It is a boolean; unset means true.",
+"F80": "Open question, the maintainer decides: verify the host list (Claude, Claude Code, VS Code load skills from MCP; Claude Desktop and Cursor not listed) before the docs and the website line are written. It is host-reported beta support, not verified.",
+"F81": "Design fact to check, not a product promise: does a changed skill ask the user for approval again in Claude Code (hosts may bind approval to file digests)? Also for Design: keep skill bytes stable when a skill did not change; the spec limits of 512 files and 16 MiB (no new build limit is in scope beyond the pack-skills.sh checks); and a test that compares served skill text with the zip contents of the same commit.",
+"F82": "Quint judgment: not relevant for any value. Listing and reading static skills, a two-state off switch and a build check leave no order, repeat or shared-total question.",
+"F83": "A flow coach (persona of job-assistant-user-get-current-lighthouse-skills-from-the-server) updates the Lighthouse MCP server in a host with skills over MCP",
+"F84": "The assistant lists the server skills; the host (not Lighthouse) asks the user to approve loading them",
+"F85": "Branch: the user declines; the tools still work and no skill is loaded",
+"F86": "Walking skeleton: an MCP client over stdio, on the SDK v2 build, lists the Lighthouse skills (skills/list) and reads their files (skills/get); no evals/ file is served; a folder with no SKILL.md or a wrong frontmatter name fails the build; the existing tools still answer as before.",
+"F87": "After the next build, an MCP client sees a skill from a newly added skills/<name>/ folder, with no code change.",
+"F88": "With LIGHTHOUSE_SKILLS_ENABLED=false, an MCP client sees no skills extension announced and no skills; with it unset, skills are served; tools work in both cases.",
+"F89": "An MCP client sees the same skills, and the existing tools answer as before, over the MCPB bundle and over mcp-http (npm and container); the existing CI check that every skill zip exists still passes.",
+"F90": "A reader of the clients README, the Lighthouse docs page on AI integration and the website Agent Skills section sees which hosts get skills over MCP, that an installed zip should be removed in such a host (README and docs page), and the setting name LIGHTHOUSE_SKILLS_ENABLED=false.",
+"F91": "Paradigm functional. The clients repo has no classes in production code; modules export readonly records, closure factories (createMcpCoreRuntime, askingOnceInThisProcess) and pure decision functions (resolveUsageDataSwitch), with effects in the transport bins. The new code follows that: a pure core that decides, a thin shell that reads files or the environment.",
+"F92": "Where the skills come from: one bundler plugin, lighthouseSkillsPlugin (packages/mcp-core/build/lighthouseSkillsPlugin.ts), answers the import 'virtual:lighthouse-skills' with a module holding every served skill file. It is registered in packages/mcp-core/tsdown.config.ts (the published dist then carries the skill bytes, so npm, MCPB and the container need no extra file) and in the root vitest.config.ts (tests read the current skills/ folders with no build). Adding skills/<name>/ needs no code change: the next build picks it up. Rejected: a committed generated file (a new folder would need a regenerated commit, against P2); SDK loadSkills(path) at run time (Decision 1: no extra files at run time); a prebuild script writing a gitignored file (pnpm run ci runs test and typecheck before build, so the file would be missing).",
+"F93": "Who owns 'what is a skill folder' in TypeScript: collectServedSkills (packages/mcp-core/build/collectServedSkills.ts), a pure function over an in-memory tree (folder -> relative path -> bytes) that readSkillTree (packages/mcp-core/build/readSkillTree.ts) reads from disk. Its rules are pack-skills.sh's: SKILL.md at the folder root, frontmatter name equal to the folder name, nothing under evals/ served. pack-skills.sh stays the zip owner and cannot change (Decision 3), and the SDK needs the rules in JavaScript, so this second implementation is justified; the contract test that compares the served files with the zips of the same commit keeps the two equal. skills.drift.test.ts keeps its own folder listing unchanged (it also checks description and the legacy skill/ folder); moving it onto collectServedSkills is a follow-up proposal, not in scope.",
+"F94": "The build also refuses what the SDK would refuse. After collectServedSkills accepts the tree, the plugin loads it with SkillsExtension.load(memorySkillFiles(files), { strict: true, limits: { files: Infinity, bytes: Infinity } }) and fails the build with every SkillCatalogError problem, naming the folder. Reason: under strict the SDK would otherwise throw at server start, and without strict it silently skips the skill. DEVIATION, REQUEST TO OWNER (product): beyond pack-skills.sh this adds the spec rules the SDK checks (name of 1-64 lowercase letters, digits and single hyphens; description of 1-1024 characters); it adds no size limit.",
+"F95": "skills/lighthouse/SKILL.md has a description of 1098 characters after YAML folding (measured with PyYAML), over the spec's 1024 that the SDK checks, so the SDK would refuse that skill. S6 shortens the description to at most 1024 characters with the same triggers; the zip gets the same shorter text. The maintainer reviews the wording at candidate review. The other three skills measure 982, 927 and 631.",
+"F96": "Run time in mcp-core: lighthouseSkills.ts exports loadLighthouseSkills(): Promise<SkillCatalog>, which builds the catalog once per process from the virtual module (memorySkillFiles, strict, no size limits, the cache hint below), and attachLighthouseSkills(server, catalog, skillsSwitch), which calls catalog.attach(server) only when the switch serves skills. Each transport creates its McpServer, calls registerMcpTools as today, then attachLighthouseSkills before connecting. registerMcpTools is unchanged. mcp-core still reads no process.env and opens no file (ARCHITECTURE rule): the transports pass their env record in.",
+"F97": "The off switch: skillsSwitchOf(env) in packages/mcp-core/src/skillsSwitch.ts returns SkillsSwitch = { served: boolean; warning?: string }, the same shape as UsageDataSwitch. LIGHTHOUSE_SKILLS_ENABLED trimmed and lower-cased: 'false' means off; unset, empty or 'true' means on; any other value means on with a warning that names the value and the two accepted values. A typo never stops the server and never hides the skills silently. stdio writes the warning to stderr (stdout is the protocol); mcp-http writes it with writeError at start.",
+"F98": "Cache hint: ttlMs 3600000 (one hour), cacheScope public. The skills are the same for every caller and change only with the server version; an hour bounds staleness after an upgrade, and each file's sha256 digest lets a host see a change. The SDK default is 0 / private.",
+"F99": "Stable bytes: the plugin emits each file as base64 decoded to a Uint8Array, keys sorted by path, no time stamp or build id. A served file's digest is the sha256 of its bytes in the repository at that commit, so a skill that did not change keeps the same digests from build to build, and any file type stays byte-exact."
+},
+"product": {
+"decisions": [
+{
+"status": {
+"kind": "Confirmed"
+},
+"text": "F28"
+},
+{
+"status": {
+"kind": "Confirmed"
+},
+"text": "F76"
+},
+{
+"status": {
+"kind": "Confirmed"
+},
+"text": "F30"
+},
+{
+"status": {
+"kind": "Confirmed"
+},
+"text": "F31"
+},
+{
+"status": {
+"kind": "Confirmed"
+},
+"text": "F77"
+},
+{
+"status": {
+"kind": "Confirmed"
+},
+"text": "F78"
+},
+{
+"status": {
+"kind": "Confirmed"
+},
+"text": "F79"
+},
+{
+"status": {
+"kind": "Open",
+"owner": "Product"
+},
+"text": "F80"
+},
+{
+"status": {
+"kind": "Open",
+"owner": "Design"
+},
+"text": "F81"
+},
+{
+"status": {
+"kind": "Proposed"
+},
+"text": "F82"
+}
+],
+"journey": [
+{
+"emotion": "F40",
+"step": "F83"
+},
+{
+"emotion": "F40",
+"step": "F84"
+},
+{
+"emotion": "F40",
+"step": "F42"
+},
+{
+"emotion": "F40",
+"step": "F85"
+}
+],
+"promises": [
+{
+"amendment": {
+"authority": "F54",
+"reason": "F55"
+},
+"id": "P1",
+"kind": "Outcome",
+"text": "F53"
+},
+{
+"amendment": {
+"authority": "F57",
+"reason": "F58"
+},
+"id": "P2",
+"kind": "Outcome",
+"text": "F56"
+},
+{
+"id": "P3",
+"kind": "Outcome",
+"text": "F5"
+},
+{
+"amendment": {
+"authority": "F60",
+"reason": "F61"
+},
+"id": "P4",
+"kind": "Outcome",
+"text": "F59"
+},
+{
+"id": "P5",
+"kind": "Outcome",
+"text": "F7"
+},
+{
+"amendment": {
+"authority": "F63",
+"reason": "F64"
+},
+"id": "P6",
+"kind": "Outcome",
+"text": "F62"
+},
+{
+"amendment": {
+"authority": "F66",
+"reason": "F67"
+},
+"id": "P7",
+"kind": "Outcome",
+"text": "F65"
+},
+{
+"amendment": {
+"authority": "F69",
+"reason": "F70"
+},
+"given": "F11",
+"id": "P8",
+"kind": "Scenario",
+"then": "F68",
+"title": "F10",
+"when": "F12"
+},
+{
+"amendment": {
+"authority": "F69",
+"reason": "F70"
+},
+"given": "F15",
+"id": "P9",
+"kind": "Scenario",
+"then": "F71",
+"title": "F14",
+"when": "F16"
+},
+{
+"amendment": {
+"authority": "F60",
+"reason": "F61"
+},
+"given": "F72",
+"id": "P10",
+"kind": "Scenario",
+"then": "F21",
+"title": "F18",
+"when": "F20"
+},
+{
+"id": "P11",
+"kind": "Outcome",
+"text": "F73"
+}
+],
+"scope_in": [
+"F22",
+"F23",
+"F74",
+"F75"
+],
+"scope_out": [
+"F26",
+"F27"
+],
+"slices": [
+{
+"id": "S6",
+"observation": "F86",
+"promises": [
+"P1",
+"P5",
+"P8",
+"P9"
+],
+"work": {
+"size": "M",
+"value": "F44"
+}
+},
+{
+"depends_on": [
+"S6"
+],
+"id": "S7",
+"observation": "F87",
+"promises": [
+"P2"
+],
+"work": {
+"size": "S",
+"value": "F46"
+}
+},
+{
+"depends_on": [
+"S6"
+],
+"id": "S8",
+"observation": "F88",
+"promises": [
+"P4",
+"P10"
+],
+"work": {
+"size": "S",
+"value": "F48"
+}
+},
+{
+"depends_on": [
+"S6"
+],
+"id": "S9",
+"observation": "F89",
+"promises": [
+"P3",
+"P5",
+"P6"
+],
+"work": {
+"size": "S",
+"value": "F50"
+}
+},
+{
+"depends_on": [
+"S6",
+"S8",
+"S9"
+],
+"id": "S10",
+"observation": "F90",
+"promises": [
+"P7",
+"P11"
+],
+"work": {
+"size": "S",
+"value": "F52"
+}
+}
+]
+},
+"request": "F1",
+"schema": "nwdes.handoff",
+"scope": {
+"id": "story-6709-skills-over-mcp",
+"kind": "Feature"
+},
+"version": 4,
+"work": {
+"size": "M",
+"value": "F2"
+}
+}
