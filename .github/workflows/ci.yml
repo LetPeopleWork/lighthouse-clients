@@ -87,6 +87,12 @@ jobs:
           docker run -d --rm --name mcp-http-skills -p 3333:3333 \
             -e LIGHTHOUSE_URL=http://127.0.0.1:5000 -e HOST=0.0.0.0 mcp-http:verify
           trap 'docker stop mcp-http-skills' EXIT
+          for _ in $(seq 1 30); do
+            docker logs mcp-http-skills 2>&1 | grep -q "server running at" && break
+            sleep 1
+          done
+          docker logs mcp-http-skills 2>&1 | grep -q "server running at" \
+            || (echo "mcp-http container did not start within 30 s"; docker logs mcp-http-skills; exit 1)
           LIGHTHOUSE_MCP_HTTP_URL=http://127.0.0.1:3333 pnpm test:built packages/mcp-http/src/skills.built.test.ts
 
   # The integration smoke with the packages built from this commit, before anything is published.
