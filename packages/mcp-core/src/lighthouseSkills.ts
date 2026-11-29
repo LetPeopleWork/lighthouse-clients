@@ -6,7 +6,6 @@ import {
   SkillsExtension,
 } from "@modelcontextprotocol/server/ext/skills";
 import { SERVED_SKILL_RULES } from "./servedSkillRules";
-import type { SkillsSwitch } from "./skillsSwitch";
 
 // The skills change only with the server version and are the same for every caller; an hour bounds how long
 // a host keeps an old copy after an upgrade.
@@ -23,16 +22,10 @@ export const loadLighthouseSkills = (): Promise<SkillCatalog> => {
   return catalog;
 };
 
-/**
- * Serves the Lighthouse skills on `server` through the MCP Skills extension; call it before connecting.
- * With the switch off it attaches nothing, so the server announces no skills extension and lists none.
- */
+/** Serves the Lighthouse skills on `server` through the MCP Skills extension; call it before connecting. */
 export const attachLighthouseSkills = (
   server: McpServer,
   skills: SkillCatalog,
-  skillsSwitch: SkillsSwitch,
 ): void => {
-  if (skillsSwitch.served) {
-    skills.attach(server);
-  }
+  skills.attach(server);
 };

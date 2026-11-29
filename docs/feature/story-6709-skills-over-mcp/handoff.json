@@ -211,7 +211,7 @@
 ],
 "disposition": {
 "kind": "Tested",
-"still_passes_if": "F385",
+"still_passes_if": "F401",
 "test": "serves the skills and the tools when the setting is unset",
 "test_path": "packages/mcp-stdio/src/skillsSwitch.test.ts"
 },
@@ -279,7 +279,7 @@
 "C": 1,
 "D": 16,
 "E": 11,
-"F": 400,
+"F": 401,
 "K": 14,
 "L": 7,
 "N": 7,
@@ -1996,7 +1996,6 @@
 "F382": "An operator starts the local server with the skills setting unset, an assistant connects, lists skills and tools",
 "F383": "The skills extension is announced, the lighthouse skill is listed and the tools equal the shared tool table",
 "F384": "Skills are on by default and tools work",
-"F385": "Skills are served only when the setting is explicitly true",
 "F386": "An operator starts the local server with the setting mistyped as maybe, an assistant connects",
 "F387": "Skills are served, tools unchanged, and stderr names maybe and the accepted values true and false",
 "F388": "A typo never hides the skills silently and the operator is told the accepted values",
@@ -2010,6 +2009,7 @@
 "F399": "No skills extension is announced, the raw skills list request is refused as method not found, and the tools equal the shared tool table",
 "F40": "not supplied",
 "F400": "The extension is not announced but the server still answers skills list requests, or the tools are removed with the skills",
+"F401": "The lighthouse skill is listed by name but its files are missing or altered, or the other skill folders are not served",
 "F42": "The assistant follows the skills that match the running server version; a user with an old zip removes it",
 "F44": "The assistant gets the skills of the running server version with no per-skill setup.",
 "F46": "More skills can be added over time at no code cost.",

@@ -193,7 +193,7 @@ export const createLocalLighthouseMcpServer = async (
     process.stderr.write(`${skillsSwitch.warning}\n`);
   }
   if (skillsSwitch.served) {
-    attachLighthouseSkills(server, await loadLighthouseSkills(), skillsSwitch);
+    attachLighthouseSkills(server, await loadLighthouseSkills());
   }
   return server;
 };

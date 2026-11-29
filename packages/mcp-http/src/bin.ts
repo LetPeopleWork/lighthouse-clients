@@ -19,8 +19,6 @@ import {
   loadLighthouseSkills,
   type McpUsageDataPort,
   registerMcpTools,
-  type SkillsSwitch,
-  skillsSwitchOf,
 } from "@letpeoplework/lighthouse-mcp-core";
 import { toNodeHandler } from "@modelcontextprotocol/node";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
@@ -37,8 +35,6 @@ export type McpOAuthConfig = {
 };
 
 export type McpHttpServerOptions = {
-  /** Whether the skills are served; read once from LIGHTHOUSE_SKILLS_ENABLED at start. Defaults to on. */
-  readonly skills?: SkillsSwitch;
   readonly lighthouseUrl: string;
   readonly host: string;
   readonly port: number;
@@ -449,8 +445,7 @@ export const startMcpHttpServer = async (
           now: () => new Date(),
         });
 
-  const skillsSwitch = options.skills ?? { served: true };
-  const skills = skillsSwitch.served ? await loadLighthouseSkills() : undefined;
+  const skills = await loadLighthouseSkills();
 
   // Each request gets its own McpServer + transport (stateless/sessionless)
   const httpServer = createServer(async (req, res) => {
@@ -512,9 +507,7 @@ export const startMcpHttpServer = async (
           voterKeyRequired: NO_SHARED_VOTES,
           usageData,
         });
-        if (skills !== undefined) {
-          attachLighthouseSkills(server, skills, skillsSwitch);
-        }
+        attachLighthouseSkills(server, skills);
         return server;
       };
 
@@ -570,7 +563,6 @@ export const runMcpHttpRuntime = async (
   }
 
   const usageData = resolveUsageDataSwitch(env);
-  const skillsSwitch = skillsSwitchOf(env);
 
   const oauthResult = resolveOAuthConfigFromEnv(env);
   if (oauthResult.error !== undefined) {
@@ -600,15 +592,11 @@ export const runMcpHttpRuntime = async (
     apiKey: env.LIGHTHOUSE_API_KEY,
     oauth: oauthResult.oauth,
     usageData: usageData.on ? { env } : undefined,
-    skills: skillsSwitch,
   });
 
   write(renderMcpHttpBanner(server.url));
   if (usageData.warning !== undefined) {
     writeError(usageData.warning);
-  }
-  if (skillsSwitch.warning !== undefined) {
-    writeError(skillsSwitch.warning);
   }
   write(usageData.on ? USAGE_DATA_ON_LINE : USAGE_DATA_OFF_LINE);
   await onServerStarted?.(server);

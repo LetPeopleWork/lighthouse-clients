@@ -408,7 +408,7 @@ packages\/mcp\-stdio\/src\/skillsSwitch\.test\.ts
 serves the skills and the tools when the setting is unset
 
 ```text
-Skills are served only when the setting is explicitly true
+The lighthouse skill is listed by name but its files are missing or altered, or the other skill folders are not served
 ```
 
 ###### Obligations
