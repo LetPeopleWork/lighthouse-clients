@@ -83,8 +83,7 @@ import {
   summariseDeliveryMetricsHistory,
   type WriteVerb,
 } from "@letpeoplework/lighthouse-client";
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { ElicitResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import {
   findRefinementTool,
@@ -3350,7 +3349,7 @@ export const registerMcpTools = (
           openWorldHint: false,
         },
       },
-      async (argumentsPayload, extra) => {
+      async (argumentsPayload, context) => {
         const { result, occurrences } = await runtime.callCountedTool(
           tool.name,
           argumentsPayload,
@@ -3360,11 +3359,10 @@ export const registerMcpTools = (
           occurrences,
           ask: canElicit(server)
             ? askThroughTheAssistant((params, options) =>
-                extra.sendRequest(
-                  { method: "elicitation/create", params },
-                  ElicitResultSchema,
-                  { ...options, signal: extra.signal },
-                ),
+                context.mcpReq.elicitInput(params, {
+                  ...options,
+                  signal: context.mcpReq.signal,
+                }),
               )
             : undefined,
         });

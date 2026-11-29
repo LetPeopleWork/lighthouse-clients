@@ -13,7 +13,7 @@ import {
 import type {
   ElicitRequestFormParams,
   ElicitResult,
-} from "@modelcontextprotocol/sdk/types.js";
+} from "@modelcontextprotocol/server";
 import type { McpToolResult } from "./toolResult";
 
 /**

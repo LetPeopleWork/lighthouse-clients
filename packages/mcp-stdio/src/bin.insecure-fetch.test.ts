@@ -10,11 +10,12 @@ vi.mock("undici", async (importOriginal) => {
   };
 });
 
-vi.mock("@modelcontextprotocol/sdk/server/stdio.js", () => ({
+vi.mock("@modelcontextprotocol/server/stdio", () => ({
   StdioServerTransport: vi.fn(class {}),
+  serveStdio: vi.fn(() => ({ close: vi.fn().mockResolvedValue(undefined) })),
 }));
 
-vi.mock("@modelcontextprotocol/sdk/server/mcp.js", async (importOriginal) => {
+vi.mock("@modelcontextprotocol/server", async (importOriginal) => {
   const mod = await importOriginal<Record<string, unknown>>();
   return {
     ...mod,

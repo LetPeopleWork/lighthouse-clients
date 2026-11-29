@@ -1,17 +1,16 @@
 import { readFileSync } from "node:fs";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
+import type { Transport } from "@modelcontextprotocol/client";
+import { Client } from "@modelcontextprotocol/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { runMcpStdioRuntime } from "./runtime";
 
 const wire = vi.hoisted(() => ({ clientSide: undefined as unknown }));
 
 // The runtime talks over the process's own stdin and stdout; the test hands it one end of an in-memory pair.
-vi.mock("@modelcontextprotocol/sdk/server/stdio.js", async () => {
-  const { InMemoryTransport } = await import(
-    "@modelcontextprotocol/sdk/inMemory.js"
-  );
+vi.mock("@modelcontextprotocol/server/stdio", async (importOriginal) => {
+  const { InMemoryTransport } = await import("@modelcontextprotocol/client");
   return {
+    ...(await importOriginal<Record<string, unknown>>()),
     StdioServerTransport: class {
       constructor() {
         const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();

@@ -1,7 +1,8 @@
 import { readdir } from "node:fs/promises";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { ElicitRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+import {
+  Client,
+  StreamableHTTPClientTransport,
+} from "@modelcontextprotocol/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   aBatchOf,
@@ -79,7 +80,7 @@ const tomasStarts = async (
       { name: "a-colleagues-assistant", version: "0.0.0" },
       { capabilities: { elicitation: {} } },
     );
-    client.setRequestHandler(ElicitRequestSchema, async (request) => {
+    client.setRequestHandler("elicitation/create", async (request) => {
       questionsPut.push(request.params);
       return { action: "accept", content: {} };
     });

@@ -47,7 +47,7 @@ graph LR
 
   cli -.-> toon["@toon-format/toon"]
   core -.-> toon
-  core -.-> sdk["@modelcontextprotocol/sdk · zod"]
+  core -.-> sdk["@modelcontextprotocol/server (+ node for http) · zod"]
   stdio -.-> sdk
   http -.-> sdk
   cli -.-> undici

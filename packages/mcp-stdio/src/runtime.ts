@@ -1,4 +1,7 @@
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import {
+  StdioServerTransport,
+  serveStdio,
+} from "@modelcontextprotocol/server/stdio";
 import { createLocalLighthouseMcpServer } from "./localServer";
 
 export { createLocalVoterKeyStore } from "./localServer";
@@ -11,12 +14,13 @@ export const runMcpStdioRuntime = async (
     return 1;
   }
 
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
+  const connection = serveStdio(() => server, {
+    transport: new StdioServerTransport(),
+  });
 
   const closeServer = async () => {
     try {
-      await server.close();
+      await connection.close();
     } catch {
       // Ignore cleanup failures on process termination.
     }

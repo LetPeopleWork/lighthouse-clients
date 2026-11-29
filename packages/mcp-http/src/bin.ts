@@ -18,8 +18,8 @@ import {
   type McpUsageDataPort,
   registerMcpTools,
 } from "@letpeoplework/lighthouse-mcp-core";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { toNodeHandler } from "@modelcontextprotocol/node";
+import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { Agent, fetch as undiciFetch } from "undici";
 import { version as SERVER_VERSION } from "../package.json" with {
   type: "json",
@@ -475,42 +475,38 @@ export const startMcpHttpServer = async (
         return;
       }
 
-      const server = new McpServer({
-        name: SERVER_NAME,
-        version: SERVER_VERSION,
-      });
-
       const requestAuth = resolveRequestAuth(req.headers, options.apiKey);
 
-      registerMcpTools(server, {
-        createClient: () =>
-          createLighthouseClient(
-            {
-              connection: {
-                kind: "explicit",
-                lighthouseUrl: options.lighthouseUrl,
+      const createRequestServer = () => {
+        const server = new McpServer({
+          name: SERVER_NAME,
+          version: SERVER_VERSION,
+        });
+        registerMcpTools(server, {
+          createClient: () =>
+            createLighthouseClient(
+              {
+                connection: {
+                  kind: "explicit",
+                  lighthouseUrl: options.lighthouseUrl,
+                },
+                auth: requestAuth,
               },
-              auth: requestAuth,
-            },
-            { fetch: insecureFetch },
-          ),
-        refuseVoting: () =>
-          refuseVotingWithoutSignIn(
-            options.lighthouseUrl,
-            insecureFetch,
-            hasCallersOwnCredential(req.headers),
-          ),
-        voterKeyRequired: NO_SHARED_VOTES,
-        usageData,
-      });
+              { fetch: insecureFetch },
+            ),
+          refuseVoting: () =>
+            refuseVotingWithoutSignIn(
+              options.lighthouseUrl,
+              insecureFetch,
+              hasCallersOwnCredential(req.headers),
+            ),
+          voterKeyRequired: NO_SHARED_VOTES,
+          usageData,
+        });
+        return server;
+      };
 
-      const transport = new StreamableHTTPServerTransport({
-        sessionIdGenerator: undefined, // stateless — no session pinning
-      });
-
-      await server.connect(transport);
-      await transport.handleRequest(req, res);
-      await server.close();
+      await toNodeHandler(createMcpHandler(createRequestServer))(req, res);
       return;
     }
 

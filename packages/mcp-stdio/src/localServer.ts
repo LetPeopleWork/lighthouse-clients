@@ -19,7 +19,7 @@ import {
   type McpVoterKeyStore,
   registerMcpTools,
 } from "@letpeoplework/lighthouse-mcp-core";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { Agent, fetch as undiciFetch } from "undici";
 import { version as SERVER_VERSION } from "../package.json" with {
   type: "json",

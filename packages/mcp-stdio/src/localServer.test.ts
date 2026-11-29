@@ -1,7 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   aFakeLighthouse,
@@ -49,10 +48,7 @@ const anAssistantOf = async (
   );
   const questions: unknown[] = [];
   if (options.canBeAsked === true) {
-    const { ElicitRequestSchema } = await import(
-      "@modelcontextprotocol/sdk/types.js"
-    );
-    client.setRequestHandler(ElicitRequestSchema, async (request) => {
+    client.setRequestHandler("elicitation/create", async (request) => {
       questions.push(request.params);
       return { action: "accept", content: {} };
     });
