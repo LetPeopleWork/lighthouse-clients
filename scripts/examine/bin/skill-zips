@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+import { execFileSync } from "node:child_process";
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  parseArguments,
+  REPOSITORY,
+  runProbe,
+  sha256,
+} from "../lib/served.mjs";
+
+const HELP = `skill-zips
+
+Runs scripts/pack-skills.sh into a temporary directory and lists each zip with
+its files and their sha256. Next to each file it prints the sha256 of the same
+file in skills/, and whether the two are equal or different, or the file is not
+in skills/. Deletes the temporary directory at the end. Needs bash, zip and unzip.
+
+Exit code: 0 when the probe ran, whatever it observed; non-zero when it could not run.`;
+
+const run = (tool, args) =>
+  execFileSync(tool, args, { maxBuffer: 256 * 1024 * 1024 });
+
+runProbe(async () => {
+  const { flags } = parseArguments(process.argv.slice(2), []);
+  if (flags.help) {
+    console.log(HELP);
+    return;
+  }
+  const outDir = mkdtempSync(join(tmpdir(), "examine-skill-zips-"));
+  try {
+    run("bash", [join(REPOSITORY, "scripts/pack-skills.sh"), outDir]);
+    const zips = readdirSync(outDir)
+      .filter((name) => name.endsWith(".zip"))
+      .sort();
+    console.log(`${zips.length} zip(s) packed`);
+    for (const zip of zips) {
+      const path = join(outDir, zip);
+      const entries = run("unzip", ["-Z1", path])
+        .toString("utf8")
+        .split("\n")
+        .filter((entry) => entry !== "" && !entry.endsWith("/"))
+        .sort();
+      const folder = zip.replace(/-skill\.zip$/, "");
+      console.log(`${zip}  (${entries.length} file(s))`);
+      for (const entry of entries) {
+        const zipped = sha256(run("unzip", ["-p", path, entry]));
+        const original = join(REPOSITORY, "skills", folder, entry);
+        const verdict = existsSync(original)
+          ? sha256(readFileSync(original)) === zipped
+            ? "equal"
+            : "DIFFERENT"
+          : "not in skills/";
+        const originalHash = existsSync(original)
+          ? sha256(readFileSync(original))
+          : "-";
+        console.log(
+          `  ${entry}  zip sha256:${zipped}  skills/ sha256:${originalHash}  ${verdict}`,
+        );
+      }
+    }
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
+  }
+});

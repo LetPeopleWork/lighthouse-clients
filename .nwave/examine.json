@@ -1,0 +1,16 @@
+{
+  "build": "pnpm install --frozen-lockfile && pnpm build",
+  "commands": [
+    { "name": "skills-served", "path": "scripts/examine/bin/skills-served" },
+    { "name": "skill-read", "path": "scripts/examine/bin/skill-read" },
+    {
+      "name": "skills-with-extra-folder",
+      "path": "scripts/examine/bin/skills-with-extra-folder"
+    },
+    { "name": "skill-zips", "path": "scripts/examine/bin/skill-zips" },
+    {
+      "name": "tools-compare-published",
+      "path": "scripts/examine/bin/tools-compare-published"
+    }
+  ]
+}

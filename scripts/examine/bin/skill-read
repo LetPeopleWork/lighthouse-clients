@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+import {
+  errorText,
+  parseArguments,
+  REPOSITORY,
+  readBytes,
+  runProbe,
+  sha256,
+  startServer,
+} from "../lib/served.mjs";
+
+const HELP = `skill-read <stdio|mcpb|http> <skill-uri> [--skills-enabled VALUE]
+
+Starts the built server of that transport and reads one served file by its URI.
+Prints the bytes of the file and their sha256, or the error the server returns.
+Use it to try any URI, for example a file of a skill's evals folder.
+Get the URIs from: skills-served <transport>
+
+--skills-enabled VALUE  sets LIGHTHOUSE_SKILLS_ENABLED to VALUE (may be empty).
+
+Exit code: 0 when the probe ran, whatever it observed; non-zero when it could not run.`;
+
+runProbe(async () => {
+  const { positionals, flags } = parseArguments(process.argv.slice(2), [
+    "skills-enabled",
+  ]);
+  if (flags.help) {
+    console.log(HELP);
+    return;
+  }
+  const [transport, uri] = positionals;
+  if (transport === undefined || uri === undefined) {
+    throw new Error(`A transport and a skill URI are needed.\n\n${HELP}`);
+  }
+  const server = await startServer({
+    root: REPOSITORY,
+    transport,
+    skillsEnabled: flags["skills-enabled"],
+  });
+  try {
+    console.log(`reading ${uri} over ${transport}`);
+    try {
+      const bytes = await readBytes(server.client, uri);
+      console.log(`sha256: ${sha256(bytes)}  (${bytes.length} bytes)`);
+      console.log("--- bytes ---");
+      console.log(bytes.toString("utf8"));
+      console.log("--- end ---");
+    } catch (error) {
+      console.log(`the server returned an ${errorText(error)}`);
+    }
+  } finally {
+    await server.close();
+  }
+});

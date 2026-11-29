@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+import { spawnSync } from "node:child_process";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, relative } from "node:path";
+import {
+  BUILT_ENTRY,
+  describeServer,
+  parseArguments,
+  REPOSITORY,
+  runProbe,
+  sha256,
+  startServer,
+} from "../lib/served.mjs";
+
+const HELP = `skills-with-extra-folder <folder-name> [--broken no-skill-md|name-mismatch]
+
+Copies the repository to a temporary directory, adds skills/<folder-name>/ there
+(a valid SKILL.md, a reference and an evals file), runs pnpm build there and
+prints the build outcome with its refusal text. If the build succeeded, it lists
+the skills served by that temporary build's stdio server.
+
+--broken no-skill-md     the new folder has no SKILL.md.
+--broken name-mismatch   the new folder's SKILL.md names another skill than its folder.
+
+The real repository is never touched: a sha256 summary of the real skills/ is
+printed before and after. The temporary directory is deleted at the end.
+
+Exit code: 0 when the probe ran, whatever it observed; non-zero when it could not run.`;
+
+// Left out of the copy: version control, local state, reports and every package's build output,
+// so the temporary build starts from source and nothing stale is served.
+const LEFT_OUT_AT_TOP = new Set([
+  ".git",
+  ".nwave",
+  "dist",
+  "reports",
+  "agent-output",
+  ".stryker-tmp",
+]);
+
+// pnpm repeats these while it links the copy; they say nothing about why the build refused.
+const INSTALL_NOISE = /prepare:|^\+ |^devDependencies:|^Done in |^Progress:|^$/;
+
+const isLeftOut = (path) => {
+  const parts = path.split("/");
+  return (
+    LEFT_OUT_AT_TOP.has(parts[0]) ||
+    (parts[0] === "packages" &&
+      (parts[2] === "dist" || parts[2] === "dist-types"))
+  );
+};
+
+const filesUnder = (directory) =>
+  readdirSync(directory, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? filesUnder(join(directory, entry.name))
+      : [join(directory, entry.name)],
+  );
+
+const skillsSummary = () => {
+  const root = join(REPOSITORY, "skills");
+  const lines = filesUnder(root)
+    .sort()
+    .map((file) => `${relative(root, file)} ${sha256(readFileSync(file))}`);
+  return `${lines.length} file(s), tree sha256:${sha256(lines.join("\n"))}`;
+};
+
+const tail = (text, count) => text.trim().split("\n").slice(-count).join("\n");
+
+const addFolder = (copy, name, broken) => {
+  const folder = join(copy, "skills", name);
+  mkdirSync(join(folder, "references"), { recursive: true });
+  mkdirSync(join(folder, "evals"), { recursive: true });
+  writeFileSync(
+    join(folder, "references", "guide.md"),
+    "# Guide\n\nA reference file.\n",
+  );
+  writeFileSync(join(folder, "evals", "cases.json"), "[]\n");
+  if (broken === "no-skill-md") {
+    return;
+  }
+  const declared = broken === "name-mismatch" ? `${name}-other` : name;
+  writeFileSync(
+    join(folder, "SKILL.md"),
+    `---\nname: ${declared}\ndescription: A probe skill added by the examination.\n---\n\n# ${name}\n\nSee references/guide.md.\n`,
+  );
+};
+
+runProbe(async () => {
+  const { positionals, flags } = parseArguments(process.argv.slice(2), [
+    "broken",
+  ]);
+  if (flags.help) {
+    console.log(HELP);
+    return;
+  }
+  const [name] = positionals;
+  if (name === undefined) {
+    throw new Error(`A folder name is needed.\n\n${HELP}`);
+  }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) {
+    throw new Error(
+      `The folder name "${name}" must be lowercase words joined by hyphens, for example probe-skill.`,
+    );
+  }
+  const broken = flags.broken;
+  if (
+    broken !== undefined &&
+    !["no-skill-md", "name-mismatch"].includes(broken)
+  ) {
+    throw new Error(
+      `--broken takes no-skill-md or name-mismatch, not "${broken}".`,
+    );
+  }
+
+  console.log(`real skills/ before: ${skillsSummary()}`);
+  const copy = mkdtempSync(join(tmpdir(), "examine-extra-folder-"));
+  try {
+    cpSync(REPOSITORY, copy, {
+      recursive: true,
+      verbatimSymlinks: true,
+      filter: (source) => !isLeftOut(relative(REPOSITORY, source)),
+    });
+    addFolder(copy, name, broken);
+    console.log(
+      `added skills/${name}/ in a temporary copy (${broken ?? "valid"}); building there`,
+    );
+    const build = spawnSync("pnpm", ["build"], {
+      cwd: copy,
+      encoding: "utf8",
+      maxBuffer: 256 * 1024 * 1024,
+      timeout: 600_000,
+    });
+    const output = `${build.stdout ?? ""}${build.stderr ?? ""}`;
+    if (build.status === 0) {
+      console.log("build outcome: succeeded (exit 0)");
+      const server = await startServer({ root: copy, transport: "stdio" });
+      try {
+        await describeServer(server.client, server.stderrText);
+      } finally {
+        await server.close();
+      }
+    } else {
+      console.log(
+        `build outcome: FAILED (exit ${build.status ?? build.signal})`,
+      );
+      console.log(
+        "refusal text (last 40 lines of the build output, install noise left out):",
+      );
+      console.log(
+        tail(
+          output
+            .split("\n")
+            .filter((line) => !INSTALL_NOISE.test(line))
+            .join("\n"),
+          40,
+        ),
+      );
+      // pnpm prints the failing package's own message only on a terminal, so run that package's build alone.
+      const failed = /failed in (\S+)/.exec(output)?.[1];
+      if (failed !== undefined) {
+        const alone = spawnSync("pnpm", ["run", "build"], {
+          cwd: failed,
+          encoding: "utf8",
+          maxBuffer: 256 * 1024 * 1024,
+          timeout: 300_000,
+        });
+        console.log(
+          `the failing package alone (${relative(copy, failed)}), exit ${alone.status}:`,
+        );
+        console.log(
+          tail(
+            `${alone.stdout ?? ""}${alone.stderr ?? ""}`
+              .split("\n")
+              .filter((line) => !INSTALL_NOISE.test(line))
+              .join("\n"),
+            40,
+          ),
+        );
+      }
+      const artifacts = Object.values(BUILT_ENTRY).filter((entry) =>
+        existsSync(join(copy, entry)),
+      );
+      console.log(
+        `server artifacts in the temporary copy: ${artifacts.length === 0 ? "none" : artifacts.join(", ")}`,
+      );
+    }
+  } finally {
+    rmSync(copy, { recursive: true, force: true });
+    console.log(`real skills/ after:  ${skillsSummary()}`);
+    console.log("temporary directory deleted");
+  }
+});

@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
+import { Client } from "@modelcontextprotocol/client";
+import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+import {
+  BUILT_ENTRY,
+  DUMMY_LIGHTHOUSE_URL,
+  parseArguments,
+  REPOSITORY,
+  runProbe,
+} from "../lib/served.mjs";
+
+const PACKAGE = "@letpeoplework/lighthouse-mcp-stdio";
+
+const HELP = `tools-compare-published
+
+Finds the last published version of ${PACKAGE} with npm, starts it with
+npx -y ${PACKAGE}@<version> and the built stdio server, lists the tools of
+both, and prints each tool name with "same" or the difference in description or
+input schema. Tool results need a Lighthouse server; this probe has none.
+
+Exit code: 0 when the probe ran; non-zero when it could not run, for example
+when npm cannot be reached.`;
+
+const stable = (value) =>
+  JSON.stringify(value, (_key, inner) =>
+    inner !== null && typeof inner === "object" && !Array.isArray(inner)
+      ? Object.fromEntries(
+          Object.entries(inner).sort(([a], [b]) => a.localeCompare(b)),
+        )
+      : inner,
+  );
+
+const toolsOf = async (command, args) => {
+  const client = new Client({ name: "lighthouse-examine", version: "0.0.0" });
+  await client.connect(
+    new StdioClientTransport({
+      command,
+      args,
+      env: { LIGHTHOUSE_URL: DUMMY_LIGHTHOUSE_URL },
+      stderr: "ignore",
+    }),
+  );
+  try {
+    const { tools } = await client.listTools();
+    return new Map(tools.map((tool) => [tool.name, tool]));
+  } finally {
+    await client.close();
+  }
+};
+
+runProbe(async () => {
+  const { flags } = parseArguments(process.argv.slice(2), []);
+  if (flags.help) {
+    console.log(HELP);
+    return;
+  }
+  let version;
+  try {
+    version = execFileSync("npm", ["view", PACKAGE, "version"], {
+      encoding: "utf8",
+    }).trim();
+  } catch (error) {
+    throw new Error(
+      `npm cannot be reached or does not know ${PACKAGE}: ${error.message}`,
+    );
+  }
+  console.log(`last published version of ${PACKAGE}: ${version}`);
+  const built = await toolsOf(process.execPath, [
+    join(REPOSITORY, BUILT_ENTRY.stdio),
+  ]);
+  const published = await toolsOf("npx", ["-y", `${PACKAGE}@${version}`]);
+  console.log(
+    `built: ${built.size} tool(s); published ${version}: ${published.size} tool(s)`,
+  );
+  const names = [...new Set([...built.keys(), ...published.keys()])].sort();
+  for (const name of names) {
+    const now = built.get(name);
+    const before = published.get(name);
+    if (now === undefined) {
+      console.log(`${name}: only in published ${version}`);
+    } else if (before === undefined) {
+      console.log(`${name}: only in the built server`);
+    } else {
+      const differences = [];
+      if (now.description !== before.description) {
+        differences.push(
+          `description differs\n    built:     ${JSON.stringify(now.description)}\n    published: ${JSON.stringify(before.description)}`,
+        );
+      }
+      if (stable(now.inputSchema) !== stable(before.inputSchema)) {
+        const { $schema: nowDialect, ...nowRest } = now.inputSchema;
+        const { $schema: beforeDialect, ...beforeRest } = before.inputSchema;
+        differences.push(
+          stable(nowRest) === stable(beforeRest)
+            ? `input schema: same except its $schema dialect (built ${nowDialect}, published ${beforeDialect})`
+            : `input schema differs\n    built:     ${stable(now.inputSchema)}\n    published: ${stable(before.inputSchema)}`,
+        );
+      }
+      console.log(
+        differences.length === 0
+          ? `${name}: same`
+          : `${name}: ${differences.join("\n  ")}`,
+      );
+    }
+  }
+});
