@@ -118,6 +118,7 @@ import {
 
 export * from "./lighthouseSkills";
 export type { McpVoterKeyStore } from "./refinementTools";
+export * from "./skillsSwitch";
 export type { McpToolResult } from "./toolResult";
 export * from "./usageDataPort";
 

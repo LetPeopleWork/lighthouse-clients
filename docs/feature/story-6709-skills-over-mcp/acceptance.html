@@ -487,6 +487,121 @@ dl.t-detail dd{margin:0;color:var(--ink)}
 
 
 
+<h3>S8</h3>
+
+<h5>Covers</h5>
+
+<p>P4</p>
+
+<pre><code>An operator starts the local server with the skills setting unset, an assistant connects, lists skills and tools
+</code></pre>
+
+<pre><code>The skills extension is announced, the lighthouse skill is listed and the tools equal the shared tool table
+</code></pre>
+
+<pre><code>Skills are on by default and tools work
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-stdio/src/skillsSwitch.test.ts</p>
+
+<p>serves the skills and the tools when the setting is unset</p>
+
+<pre><code>Skills are served only when the setting is explicitly true
+</code></pre>
+
+<h6>Obligations</h6>
+
+<p>None.</p>
+
+<h5>Covers</h5>
+
+<p>P4</p>
+
+<pre><code>An operator starts the local server with the setting mistyped as maybe, an assistant connects
+</code></pre>
+
+<pre><code>Skills are served, tools unchanged, and stderr names maybe and the accepted values true and false
+</code></pre>
+
+<pre><code>A typo never hides the skills silently and the operator is told the accepted values
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-stdio/src/skillsSwitch.test.ts</p>
+
+<p>keeps the skills on and says on stderr which values are accepted when the setting is mistyped</p>
+
+<pre><code>The warning goes to stdout, or names only the value, or skills turn off on an unknown value
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+<h5>Covers</h5>
+
+<p>P4</p>
+
+<p>P10</p>
+
+<pre><code>An operator starts the local Lighthouse server with skills switched off, an assistant connects, asks what the server supports, sends a raw skills list request and lists tools
+</code></pre>
+
+<pre><code>No skills extension is announced, the raw skills list request is refused as method not found, and the tools equal the shared tool table
+</code></pre>
+
+<pre><code>The assistant sees no skills and every Lighthouse tool still works
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-stdio/src/skillsSwitch.test.ts</p>
+
+<p>announces no skills and lists none, yet keeps every tool, when skills are switched off</p>
+
+<pre><code>The extension is not announced but the server still answers skills list requests, or the tools are removed with the skills
+</code></pre>
+
+<h6>Obligations</h6>
+
+
+<h5>Covers</h5>
+
+<p>P4</p>
+
+<p>P10</p>
+
+<pre><code>The skills setting is read for unset, empty, true in several cases, false in several cases, unknown values and unrelated variables
+</code></pre>
+
+<pre><code>Only false (trimmed, any case) turns skills off; unset, empty and true serve without warning; unknown values serve with a warning naming the value, true and false; other variables are ignored
+</code></pre>
+
+<pre><code>Operators get one predictable on and off rule across transports
+</code></pre>
+
+<h5>Disposition</h5>
+
+<p>Tested</p>
+
+<p>packages/mcp-core/src/skillsSwitch.test.ts</p>
+
+<p>the skills setting</p>
+
+<pre><code>Case-sensitive false only, no trimming, or off for any value other than true
+</code></pre>
+
+<h6>Obligations</h6>
+
+
 <h2>Expectations</h2>
 
 <h3>Rows</h3>

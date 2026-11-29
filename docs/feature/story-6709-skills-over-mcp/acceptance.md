@@ -381,6 +381,137 @@ A plugin that serves a fixed list of skills, or reads the repository skills fold
 
 
 
+### S8
+
+##### Covers
+
+P4
+
+```text
+An operator starts the local server with the skills setting unset, an assistant connects, lists skills and tools
+```
+
+```text
+The skills extension is announced, the lighthouse skill is listed and the tools equal the shared tool table
+```
+
+```text
+Skills are on by default and tools work
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-stdio\/src\/skillsSwitch\.test\.ts
+
+serves the skills and the tools when the setting is unset
+
+```text
+Skills are served only when the setting is explicitly true
+```
+
+###### Obligations
+
+None.
+
+##### Covers
+
+P4
+
+```text
+An operator starts the local server with the setting mistyped as maybe, an assistant connects
+```
+
+```text
+Skills are served, tools unchanged, and stderr names maybe and the accepted values true and false
+```
+
+```text
+A typo never hides the skills silently and the operator is told the accepted values
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-stdio\/src\/skillsSwitch\.test\.ts
+
+keeps the skills on and says on stderr which values are accepted when the setting is mistyped
+
+```text
+The warning goes to stdout, or names only the value, or skills turn off on an unknown value
+```
+
+###### Obligations
+
+
+##### Covers
+
+P4
+
+P10
+
+```text
+An operator starts the local Lighthouse server with skills switched off, an assistant connects, asks what the server supports, sends a raw skills list request and lists tools
+```
+
+```text
+No skills extension is announced, the raw skills list request is refused as method not found, and the tools equal the shared tool table
+```
+
+```text
+The assistant sees no skills and every Lighthouse tool still works
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-stdio\/src\/skillsSwitch\.test\.ts
+
+announces no skills and lists none\, yet keeps every tool\, when skills are switched off
+
+```text
+The extension is not announced but the server still answers skills list requests, or the tools are removed with the skills
+```
+
+###### Obligations
+
+
+##### Covers
+
+P4
+
+P10
+
+```text
+The skills setting is read for unset, empty, true in several cases, false in several cases, unknown values and unrelated variables
+```
+
+```text
+Only false (trimmed, any case) turns skills off; unset, empty and true serve without warning; unknown values serve with a warning naming the value, true and false; other variables are ignored
+```
+
+```text
+Operators get one predictable on and off rule across transports
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-core\/src\/skillsSwitch\.test\.ts
+
+the skills setting
+
+```text
+Case-sensitive false only, no trimming, or off for any value other than true
+```
+
+###### Obligations
+
+
 ## Expectations
 
 ### Rows

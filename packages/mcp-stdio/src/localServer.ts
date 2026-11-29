@@ -20,6 +20,7 @@ import {
   type McpUsageDataPort,
   type McpVoterKeyStore,
   registerMcpTools,
+  skillsSwitchOf,
 } from "@letpeoplework/lighthouse-mcp-core";
 import { McpServer } from "@modelcontextprotocol/server";
 import { Agent, fetch as undiciFetch } from "undici";
@@ -187,6 +188,12 @@ export const createLocalLighthouseMcpServer = async (
     voterKeyStore: createLocalVoterKeyStore(voterKeyScope, env),
     usageData: localUsageDataPort(voterKeyScope, env, createClient),
   });
-  attachLighthouseSkills(server, await loadLighthouseSkills());
+  const skillsSwitch = skillsSwitchOf(env);
+  if (skillsSwitch.warning !== undefined) {
+    process.stderr.write(`${skillsSwitch.warning}\n`);
+  }
+  if (skillsSwitch.served) {
+    attachLighthouseSkills(server, await loadLighthouseSkills(), skillsSwitch);
+  }
   return server;
 };
