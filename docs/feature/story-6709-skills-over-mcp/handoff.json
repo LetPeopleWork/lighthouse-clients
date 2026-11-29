@@ -591,7 +591,7 @@
 "C": 1,
 "D": 16,
 "E": 11,
-"F": 461,
+"F": 476,
 "K": 14,
 "L": 7,
 "N": 7,
@@ -1904,6 +1904,90 @@
 }
 }
 },
+"examination": {
+"E1": {
+"observations": [
+"F468"
+],
+"verdict": "met"
+},
+"E10": {
+"observations": [
+"F470"
+],
+"verdict": "met"
+},
+"E11": {
+"class": "observation_gap",
+"observations": [
+"F472"
+],
+"verdict": "unmet",
+"waiver": {
+"by": "F462",
+"coverage": "F467",
+"reason": "F466",
+"waived_at": "F463"
+}
+},
+"E2": {
+"observations": [
+"F469"
+],
+"verdict": "met"
+},
+"E3": {
+"observations": [
+"F468",
+"F475"
+],
+"verdict": "met"
+},
+"E4": {
+"observations": [
+"F470"
+],
+"verdict": "met"
+},
+"E5": {
+"class": "observation_gap",
+"observations": [
+"F476"
+],
+"verdict": "unmet",
+"waiver": {
+"by": "F462",
+"coverage": "F465",
+"reason": "F464",
+"waived_at": "F463"
+}
+},
+"E6": {
+"observations": [
+"F471"
+],
+"verdict": "met"
+},
+"E7": {
+"observations": [
+"F472"
+],
+"verdict": "met"
+},
+"E8": {
+"observations": [
+"F473",
+"F468"
+],
+"verdict": "met"
+},
+"E9": {
+"observations": [
+"F474"
+],
+"verdict": "met"
+}
+},
 "expectations": {
 "rows": [
 {
@@ -2006,7 +2090,21 @@
 ],
 "text": "F328"
 }
-]
+],
+"waivers": {
+"E11": {
+"by": "F462",
+"coverage": "F467",
+"reason": "F466",
+"waived_at": "F463"
+},
+"E5": {
+"by": "F462",
+"coverage": "F465",
+"reason": "F464",
+"waived_at": "F463"
+}
+}
 },
 "facts": {
 "F1": "ADO #6709. Original: 'https://modelcontextprotocol.io/community/working-groups/skills-over-mcp — maybe a new/better way to distribute the Lighthouse skills?' Maintainer, 2026-11-29: 'we only want to do if this is a standard' / 'solve as part of this story ... it's ok to have a major upgrade. important for this: we have more than one skill, and we probably add more over time, so it should account for that'",
@@ -2384,6 +2482,21 @@
 "F46": "More skills can be added over time at no code cost.",
 "F460": "The source-boundary rule is observed by the architecture test beside it, which the host runs as its own verification command.",
 "F461": "Known limit: no automated test runs the off setting against the container. The container honours the switch because it runs the same dist/bin.js; the host observed this once by a probe on the mcp-http:skills image built from HEAD 3421ae7 (off: initialize names no skills extension and a raw skills/list POST to /mcp returns -32601; true: extension announced and all four skills listed), not by an automated test.",
+"F462": "The maintainer, 2026-11-29 11:56, option A",
+"F463": "2026-11-29T10:57:16Z",
+"F464": "Tool call results cannot be observed source-blind here: no Lighthouse server runs for the examination. The waiver covers that observation gap only.",
+"F465": "EXAMINE saw the 54 tools equal to npm 1.6.0 in name, description and input schema, except the JSON Schema dialect marker (draft-07 to 2020-12), which the changeset names. The tool results are covered by the repository's unit and e2e tests, green in every pre-commit hook and in CI.",
+"F466": "The website line lives in another repository that the examination cannot read. The waiver covers that observation gap only.",
+"F467": "EXAMINE read and confirmed the Lighthouse docs page (docs/aiintegration.md). The website diff was slice-reviewed against the approved wording, and the website's lint, test and build are green.",
+"F468": "skills-served stdio/mcpb/http (unset): announces io.modelcontextprotocol/skills; skills/list answers 4 skills (lighthouse, -daily-flow-review, -refinement, -reports) equal to the 4 folders under skills/; every file's served bytes sha256 equal the listed sha256 and are identical across the 3 transports (11 files). stderr empty. Container transport not run: LIGHTHOUSE_MCP_HTTP_URL unset, probe refused.",
+"F469": "skills-with-extra-folder lighthouse-newprobe (temp copy, build exit 0): served 5 skills incl. lighthouse-newprobe; real skills/ tree sha unchanged before and after. Baseline real build serves 4.",
+"F470": "skills-served --skills-enabled: unset/empty/true/maybe -> extension announced, 4 skills; maybe warns on stderr naming maybe and true/false. false and FALSE (stdio), false on mcpb and http -> capabilities: tools only, no extension, skills/list error -32601 Method not found, 54 tools listed in every case.",
+"F471": "skill-zips: pack-skills.sh yields 4 zips (lighthouse, daily-flow-review, refinement, reports); every file inside is sha256-equal to skills/; lighthouse zip holds 5 files, others 2, no evals files. The CI existence check itself was not run.",
+"F472": "Clients README.md Skills section (read directly, the workspace public projection was empty): names hosts (Claude Code, VS Code with Copilot, assistants supporting the MCP Skills extension), says remove an installed zip in such a host, names LIGHTHOUSE_SKILLS_ENABLED=false. Lighthouse docs/aiintegration.md lines 311-313: remove installed zip, LIGHTHOUSE_SKILLS_ENABLED=false. Website Lighthouse page Agent Skills line not seen.",
+"F473": "skill-read stdio/mcpb/http skill://lighthouse/evals/cases.json: error -32602 Resource not found on all three. Listings on all three hold no evals path, only SKILL.md and references files.",
+"F474": "skills-with-extra-folder --broken no-skill-md and name-mismatch: build exit 1; error names the folder (skills/lighthouse-brokenone has no SKILL.md; skills/lighthouse-brokentwo SKILL.md named lighthouse-brokentwo-other but folder ships as lighthouse-brokentwo); server artifacts in temp copy: none; real skills/ unchanged.",
+"F475": "Container at 127.0.0.1:3334 (server @letpeoplework/lighthouse-mcp-http 1.7.1). The nwdes probe skills-served container could not take the URL: the probe strips the env var and again said no container is running. I queried it myself with raw HTTP JSON-RPC (curl): initialize announces extensions io.modelcontextprotocol/skills {directoryRead:true}; skills/list returns the 4 skills with exactly the 11 file URIs seen on stdio (SKILL.md plus references, no evals); tools/list 54 tools; resources/read of skill://lighthouse/SKILL.md gives 30737 bytes sha256 7d994fa8...bd813f, equal to the stdio value; resources/read of skill://lighthouse/evals/cases.json gives -32602 not found. Only one file hash-checked on the container.",
+"F476": "tools-compare-published vs npm lighthouse-mcp-stdio 1.6.0: 54 vs 54 tools, same names, descriptions, input schemas identical except JSON-Schema dialect marker (built draft/2020-12, published draft-07) on every tool. Tool call results not compared (probe has no Lighthouse server). Tool names also 54 on stdio, mcpb and http.",
 "F48": "A user or operator can turn the served skills off.",
 "F5": "The skills are served over stdio (npm package), the MCPB bundle, and mcp-http (npm package and container).",
 "F50": "Every way to run the server serves the skills; hosts without skills over MCP keep the zips.",

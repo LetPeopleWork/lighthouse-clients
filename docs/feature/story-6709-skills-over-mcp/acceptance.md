@@ -1274,7 +1274,41 @@ None.
 
 ### Waivers
 
-None.
+#### E5
+
+```text
+The maintainer, 2026-11-29 11:56, option A
+```
+
+```text
+2026-11-29T10:57:16Z
+```
+
+```text
+Tool call results cannot be observed source-blind here: no Lighthouse server runs for the examination. The waiver covers that observation gap only.
+```
+
+```text
+EXAMINE saw the 54 tools equal to npm 1.6.0 in name, description and input schema, except the JSON Schema dialect marker (draft-07 to 2020-12), which the changeset names. The tool results are covered by the repository's unit and e2e tests, green in every pre-commit hook and in CI.
+```
+
+#### E11
+
+```text
+The maintainer, 2026-11-29 11:56, option A
+```
+
+```text
+2026-11-29T10:57:16Z
+```
+
+```text
+The website line lives in another repository that the examination cannot read. The waiver covers that observation gap only.
+```
+
+```text
+EXAMINE read and confirmed the Lighthouse docs page (docs/aiintegration.md). The website diff was slice-reviewed against the approved wording, and the website's lint, test and build are green.
+```
 
 ## Charter
 
@@ -1282,4 +1316,160 @@ None.
 
 ## Examination
 
-None.
+### E1
+
+met
+
+#### Observations
+
+```text
+skills-served stdio/mcpb/http (unset): announces io.modelcontextprotocol/skills; skills/list answers 4 skills (lighthouse, -daily-flow-review, -refinement, -reports) equal to the 4 folders under skills/; every file's served bytes sha256 equal the listed sha256 and are identical across the 3 transports (11 files). stderr empty. Container transport not run: LIGHTHOUSE_MCP_HTTP_URL unset, probe refused.
+```
+
+### E2
+
+met
+
+#### Observations
+
+```text
+skills-with-extra-folder lighthouse-newprobe (temp copy, build exit 0): served 5 skills incl. lighthouse-newprobe; real skills/ tree sha unchanged before and after. Baseline real build serves 4.
+```
+
+### E3
+
+met
+
+#### Observations
+
+```text
+skills-served stdio/mcpb/http (unset): announces io.modelcontextprotocol/skills; skills/list answers 4 skills (lighthouse, -daily-flow-review, -refinement, -reports) equal to the 4 folders under skills/; every file's served bytes sha256 equal the listed sha256 and are identical across the 3 transports (11 files). stderr empty. Container transport not run: LIGHTHOUSE_MCP_HTTP_URL unset, probe refused.
+```
+
+```text
+Container at 127.0.0.1:3334 (server @letpeoplework/lighthouse-mcp-http 1.7.1). The nwdes probe skills-served container could not take the URL: the probe strips the env var and again said no container is running. I queried it myself with raw HTTP JSON-RPC (curl): initialize announces extensions io.modelcontextprotocol/skills {directoryRead:true}; skills/list returns the 4 skills with exactly the 11 file URIs seen on stdio (SKILL.md plus references, no evals); tools/list 54 tools; resources/read of skill://lighthouse/SKILL.md gives 30737 bytes sha256 7d994fa8...bd813f, equal to the stdio value; resources/read of skill://lighthouse/evals/cases.json gives -32602 not found. Only one file hash-checked on the container.
+```
+
+### E4
+
+met
+
+#### Observations
+
+```text
+skills-served --skills-enabled: unset/empty/true/maybe -> extension announced, 4 skills; maybe warns on stderr naming maybe and true/false. false and FALSE (stdio), false on mcpb and http -> capabilities: tools only, no extension, skills/list error -32601 Method not found, 54 tools listed in every case.
+```
+
+### E5
+
+unmet
+
+#### Observations
+
+```text
+tools-compare-published vs npm lighthouse-mcp-stdio 1.6.0: 54 vs 54 tools, same names, descriptions, input schemas identical except JSON-Schema dialect marker (built draft/2020-12, published draft-07) on every tool. Tool call results not compared (probe has no Lighthouse server). Tool names also 54 on stdio, mcpb and http.
+```
+
+observation_gap
+
+#### Waiver
+
+```text
+The maintainer, 2026-11-29 11:56, option A
+```
+
+```text
+2026-11-29T10:57:16Z
+```
+
+```text
+Tool call results cannot be observed source-blind here: no Lighthouse server runs for the examination. The waiver covers that observation gap only.
+```
+
+```text
+EXAMINE saw the 54 tools equal to npm 1.6.0 in name, description and input schema, except the JSON Schema dialect marker (draft-07 to 2020-12), which the changeset names. The tool results are covered by the repository's unit and e2e tests, green in every pre-commit hook and in CI.
+```
+
+### E6
+
+met
+
+#### Observations
+
+```text
+skill-zips: pack-skills.sh yields 4 zips (lighthouse, daily-flow-review, refinement, reports); every file inside is sha256-equal to skills/; lighthouse zip holds 5 files, others 2, no evals files. The CI existence check itself was not run.
+```
+
+### E7
+
+met
+
+#### Observations
+
+```text
+Clients README.md Skills section (read directly, the workspace public projection was empty): names hosts (Claude Code, VS Code with Copilot, assistants supporting the MCP Skills extension), says remove an installed zip in such a host, names LIGHTHOUSE_SKILLS_ENABLED=false. Lighthouse docs/aiintegration.md lines 311-313: remove installed zip, LIGHTHOUSE_SKILLS_ENABLED=false. Website Lighthouse page Agent Skills line not seen.
+```
+
+### E8
+
+met
+
+#### Observations
+
+```text
+skill-read stdio/mcpb/http skill://lighthouse/evals/cases.json: error -32602 Resource not found on all three. Listings on all three hold no evals path, only SKILL.md and references files.
+```
+
+```text
+skills-served stdio/mcpb/http (unset): announces io.modelcontextprotocol/skills; skills/list answers 4 skills (lighthouse, -daily-flow-review, -refinement, -reports) equal to the 4 folders under skills/; every file's served bytes sha256 equal the listed sha256 and are identical across the 3 transports (11 files). stderr empty. Container transport not run: LIGHTHOUSE_MCP_HTTP_URL unset, probe refused.
+```
+
+### E9
+
+met
+
+#### Observations
+
+```text
+skills-with-extra-folder --broken no-skill-md and name-mismatch: build exit 1; error names the folder (skills/lighthouse-brokenone has no SKILL.md; skills/lighthouse-brokentwo SKILL.md named lighthouse-brokentwo-other but folder ships as lighthouse-brokentwo); server artifacts in temp copy: none; real skills/ unchanged.
+```
+
+### E10
+
+met
+
+#### Observations
+
+```text
+skills-served --skills-enabled: unset/empty/true/maybe -> extension announced, 4 skills; maybe warns on stderr naming maybe and true/false. false and FALSE (stdio), false on mcpb and http -> capabilities: tools only, no extension, skills/list error -32601 Method not found, 54 tools listed in every case.
+```
+
+### E11
+
+unmet
+
+#### Observations
+
+```text
+Clients README.md Skills section (read directly, the workspace public projection was empty): names hosts (Claude Code, VS Code with Copilot, assistants supporting the MCP Skills extension), says remove an installed zip in such a host, names LIGHTHOUSE_SKILLS_ENABLED=false. Lighthouse docs/aiintegration.md lines 311-313: remove installed zip, LIGHTHOUSE_SKILLS_ENABLED=false. Website Lighthouse page Agent Skills line not seen.
+```
+
+observation_gap
+
+#### Waiver
+
+```text
+The maintainer, 2026-11-29 11:56, option A
+```
+
+```text
+2026-11-29T10:57:16Z
+```
+
+```text
+The website line lives in another repository that the examination cannot read. The waiver covers that observation gap only.
+```
+
+```text
+EXAMINE read and confirmed the Lighthouse docs page (docs/aiintegration.md). The website diff was slice-reviewed against the approved wording, and the website's lint, test and build are green.
+```
