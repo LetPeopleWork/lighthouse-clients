@@ -1,27 +1,6 @@
-/** One folder per skill: the folder name, then each file's path inside it (`/`-separated) with its bytes. */
-export type SkillTree = Readonly<
-  Record<string, Readonly<Record<string, Uint8Array>>>
->;
-
-/** What is wrong with one skill folder, named so the build output points at it. */
-export type SkillFolderProblem = {
-  readonly folder: string;
-  readonly message: string;
-};
-
-/**
- * The build's answer for the skill folders: every file to serve, keyed `<skill>/<path>`, or every broken
- * folder at once, so one build run shows all there is to fix.
- */
-export type ServedSkills =
-  | {
-      readonly kind: "built";
-      readonly files: Readonly<Record<string, Uint8Array>>;
-    }
-  | {
-      readonly kind: "refused";
-      readonly problems: readonly SkillFolderProblem[];
-    };
+import type { ServedSkills } from "./servedSkills.ts";
+import type { SkillFolderProblem } from "./skillFolderProblem.ts";
+import type { SkillTree } from "./skillTree.ts";
 
 const SKILL_FILE = "SKILL.md";
 const EVALS_PREFIX = "evals/";

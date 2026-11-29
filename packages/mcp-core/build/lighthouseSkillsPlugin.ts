@@ -3,11 +3,10 @@ import {
   SkillCatalogError,
   SkillsExtension,
 } from "@modelcontextprotocol/server/ext/skills";
-import {
-  collectServedSkills,
-  type SkillFolderProblem,
-} from "./collectServedSkills.ts";
+import { SERVED_SKILL_RULES } from "../src/servedSkillRules.ts";
+import { collectServedSkills } from "./collectServedSkills.ts";
 import { readSkillTree } from "./readSkillTree.ts";
+import type { SkillFolderProblem } from "./skillFolderProblem.ts";
 
 const VIRTUAL_ID = "virtual:lighthouse-skills";
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
@@ -34,18 +33,14 @@ const refusal = (problems: readonly SkillFolderProblem[]): Error =>
     ].join("\n"),
   );
 
-// The SDK checks rules the folder check does not, such as a description of at most 1024 characters. Under
-// strict it would refuse at server start, so the build asks it first and fails here instead.
+// The SDK checks rules the folder check does not, such as a description of at most 1024 characters. With the
+// server's own rules it would refuse at server start, so the build asks it first and fails here instead.
 const sdkProblemsOf = async (
   files: Readonly<Record<string, Uint8Array>>,
 ): Promise<readonly SkillFolderProblem[]> => {
   try {
     await SkillsExtension.load(memorySkillFiles({ ...files }), {
-      strict: true,
-      limits: {
-        files: Number.POSITIVE_INFINITY,
-        bytes: Number.POSITIVE_INFINITY,
-      },
+      ...SERVED_SKILL_RULES,
       onWarning: () => undefined,
     });
     return [];

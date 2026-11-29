@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
-import type { SkillTree } from "./collectServedSkills.ts";
+import type { SkillTree } from "./skillTree.ts";
 
 const filesOf = (folder: string): Record<string, Uint8Array> =>
   Object.fromEntries(
