@@ -19,6 +19,7 @@ import {
   loadLighthouseSkills,
   type McpUsageDataPort,
   registerMcpTools,
+  skillsSwitchOf,
 } from "@letpeoplework/lighthouse-mcp-core";
 import { toNodeHandler } from "@modelcontextprotocol/node";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
@@ -44,6 +45,8 @@ export type McpHttpServerOptions = {
   readonly usageData?: {
     readonly env: Readonly<Record<string, string | undefined>>;
   };
+  /** Whether the Lighthouse skills are served; on unless the operator switched them off. */
+  readonly skillsServed?: boolean;
 };
 
 export const PROTECTED_RESOURCE_METADATA_PATH =
@@ -445,7 +448,8 @@ export const startMcpHttpServer = async (
           now: () => new Date(),
         });
 
-  const skills = await loadLighthouseSkills();
+  const skills =
+    options.skillsServed === false ? undefined : await loadLighthouseSkills();
 
   // Each request gets its own McpServer + transport (stateless/sessionless)
   const httpServer = createServer(async (req, res) => {
@@ -507,7 +511,9 @@ export const startMcpHttpServer = async (
           voterKeyRequired: NO_SHARED_VOTES,
           usageData,
         });
-        attachLighthouseSkills(server, skills);
+        if (skills !== undefined) {
+          attachLighthouseSkills(server, skills);
+        }
         return server;
       };
 
@@ -563,6 +569,7 @@ export const runMcpHttpRuntime = async (
   }
 
   const usageData = resolveUsageDataSwitch(env);
+  const skillsSwitch = skillsSwitchOf(env);
 
   const oauthResult = resolveOAuthConfigFromEnv(env);
   if (oauthResult.error !== undefined) {
@@ -592,11 +599,15 @@ export const runMcpHttpRuntime = async (
     apiKey: env.LIGHTHOUSE_API_KEY,
     oauth: oauthResult.oauth,
     usageData: usageData.on ? { env } : undefined,
+    skillsServed: skillsSwitch.served,
   });
 
   write(renderMcpHttpBanner(server.url));
   if (usageData.warning !== undefined) {
     writeError(usageData.warning);
+  }
+  if (skillsSwitch.warning !== undefined) {
+    writeError(skillsSwitch.warning);
   }
   write(usageData.on ? USAGE_DATA_ON_LINE : USAGE_DATA_OFF_LINE);
   await onServerStarted?.(server);

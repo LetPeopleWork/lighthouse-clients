@@ -272,6 +272,318 @@
 "stimulus": "F394",
 "user_result": "F396"
 }
+],
+"S9": [
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L1",
+"L1/F173",
+"L2",
+"L2/F179",
+"L6",
+"L6/F202",
+"L5/F191"
+],
+"still_passes_if": "F405",
+"test": "gives an assistant every Lighthouse skill with all its files, byte for byte, and none of its evals",
+"test_path": "packages/mcp-http/src/skills.e2e.test.ts"
+},
+"expected": "F403",
+"stimulus": "F402",
+"user_result": "F404"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L1",
+"L1/F173"
+],
+"still_passes_if": "F409",
+"test": "refuses to serve a skill's evals file as not found",
+"test_path": "packages/mcp-http/src/skills.e2e.test.ts"
+},
+"expected": "F407",
+"stimulus": "F406",
+"user_result": "F408"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L2"
+],
+"still_passes_if": "F413",
+"test": "serves the skills to a second assistant and a second request on the same server, not only the first",
+"test_path": "packages/mcp-http/src/skills.e2e.test.ts"
+},
+"expected": "F411",
+"stimulus": "F410",
+"user_result": "F412"
+},
+{
+"covers": [
+"P5"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L7",
+"L7/F206"
+],
+"still_passes_if": "F417",
+"test": "still offers the assistant every Lighthouse tool, as it did before",
+"test_path": "packages/mcp-http/src/skills.e2e.test.ts"
+},
+"expected": "F415",
+"stimulus": "F414",
+"user_result": "F416"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L5",
+"L5/F195",
+"L5/F196",
+"L7",
+"L7/F207"
+],
+"still_passes_if": "F421",
+"test": "announces no skills and lists none, yet keeps every tool, when the skills setting is %j",
+"test_path": "packages/mcp-http/src/skills.e2e.test.ts"
+},
+"expected": "F419",
+"stimulus": "F418",
+"user_result": "F420"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L5",
+"L5/F192",
+"L5/F193",
+"L5/F194"
+],
+"still_passes_if": "F425",
+"test": "serves the skills and the tools, and says nothing on stderr, when the skills setting is %j",
+"test_path": "packages/mcp-http/src/skills.e2e.test.ts"
+},
+"expected": "F423",
+"stimulus": "F422",
+"user_result": "F424"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L5",
+"L5/F197",
+"L5/F198"
+],
+"still_passes_if": "F429",
+"test": "keeps the skills on and warns on stderr which values are accepted when the skills setting is %j",
+"test_path": "packages/mcp-http/src/skills.e2e.test.ts"
+},
+"expected": "F427",
+"stimulus": "F426",
+"user_result": "F428"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L1",
+"L1/F173",
+"L2",
+"L2/F179",
+"L6",
+"L6/F202"
+],
+"still_passes_if": "F433",
+"test": "serves every Lighthouse skill with all its files, byte for byte, and none of its evals",
+"test_path": "packages/mcp-http/src/skills.built.test.ts"
+},
+"expected": "F431",
+"stimulus": "F430",
+"user_result": "F432"
+},
+{
+"covers": [
+"P5"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L7",
+"L7/F206"
+],
+"still_passes_if": "F436",
+"test": "still offers the assistant every Lighthouse tool, as it did before",
+"test_path": "packages/mcp-http/src/skills.built.test.ts"
+},
+"expected": "F415",
+"stimulus": "F434",
+"user_result": "F435"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L5",
+"L5/F195",
+"L7",
+"L7/F207"
+],
+"still_passes_if": "F440",
+"test": "announces no skills and lists none, yet keeps every tool, when the built server is started with skills off",
+"test_path": "packages/mcp-http/src/skills.built.test.ts"
+},
+"expected": "F438",
+"stimulus": "F437",
+"user_result": "F439"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L1",
+"L1/F173",
+"L2",
+"L2/F179",
+"L6",
+"L6/F202"
+],
+"still_passes_if": "F443",
+"test": "serves every Lighthouse skill with all its files, byte for byte, and none of its evals",
+"test_path": "packages/mcp-stdio/src/skills.mcpb.built.test.ts"
+},
+"expected": "F431",
+"stimulus": "F441",
+"user_result": "F442"
+},
+{
+"covers": [
+"P5"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L7",
+"L7/F206"
+],
+"still_passes_if": "F436",
+"test": "still offers the assistant every Lighthouse tool, as it did before",
+"test_path": "packages/mcp-stdio/src/skills.mcpb.built.test.ts"
+},
+"expected": "F415",
+"stimulus": "F444",
+"user_result": "F445"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L5",
+"L5/F195",
+"L7",
+"L7/F207"
+],
+"still_passes_if": "F448",
+"test": "announces no skills and lists none, yet keeps every tool, when the bundle is started with skills off",
+"test_path": "packages/mcp-stdio/src/skills.mcpb.built.test.ts"
+},
+"expected": "F438",
+"stimulus": "F446",
+"user_result": "F447"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L5"
+],
+"still_passes_if": "F452",
+"test": "lets a user of an MCPB host switch the skills off with a yes-or-no setting that is on by default",
+"test_path": "packages/mcp-stdio/src/skills.mcpb.built.test.ts"
+},
+"expected": "F450",
+"stimulus": "F449",
+"user_result": "F451"
+},
+{
+"covers": [
+"P6"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L4/F188",
+"T2"
+],
+"still_passes_if": "F456",
+"test": "are, for every skill, exactly the files of that skill's release zip, byte for byte",
+"test_path": "skills/skills.served.built.test.ts"
+},
+"expected": "F454",
+"stimulus": "F453",
+"user_result": "F455"
+},
+{
+"covers": [
+"P3"
+],
+"disposition": {
+"kind": "Tested",
+"obligations": [
+"L3",
+"L3/F184",
+"T1"
+],
+"still_passes_if": "F460",
+"test": "refuses a build that has broken folders, naming every broken folder and only those (L3)",
+"test_path": "packages/mcp-core/build/collectServedSkills.test.ts"
+},
+"expected": "F458",
+"stimulus": "F457",
+"user_result": "F459"
+}
 ]
 },
 "counters": {
@@ -279,7 +591,7 @@
 "C": 1,
 "D": 16,
 "E": 11,
-"F": 401,
+"F": 460,
 "K": 14,
 "L": 7,
 "N": 7,
@@ -2010,9 +2322,68 @@
 "F40": "not supplied",
 "F400": "The extension is not announced but the server still answers skills list requests, or the tools are removed with the skills",
 "F401": "The lighthouse skill is listed by name but its files are missing or altered, or the other skill folders are not served",
+"F402": "An assistant connects over Streamable HTTP to the shared server with the skills setting unset, lists its skills and reads every file of each",
+"F403": "It gets exactly the skill folders of the repository, each with every file but the evals, byte for byte, each digest the sha256 of the repository bytes",
+"F404": "The assistant sees every Lighthouse skill, complete and identical to the repository's",
+"F405": "Files changed after the build; a server that lists the right names but serves a stale or re-encoded copy of a file would fail.",
+"F406": "The assistant reads an evals file of the lighthouse skill over HTTP",
+"F407": "The read is refused as resource not found for that address",
+"F408": "The assistant never receives a skill's test data",
+"F409": "A server that refuses every read under the skill would pass this one; the byte check of the listed files rules that out.",
+"F410": "The assistant lists the skills twice on one shared server, each request served by a fresh per-request server",
+"F411": "Both lists name exactly the repository skill folders",
+"F412": "Every request sees the skills, not only the first",
+"F413": "A server that shares one attached server across requests is accepted, which is allowed; one that attaches skills to the first request only fails.",
+"F414": "The assistant lists the tools of the shared HTTP server with the skills on",
+"F415": "Names and descriptions equal the shared tool table",
+"F416": "The tools answer as before the upgrade",
+"F417": "A tool whose behaviour changed while its name and description stayed; tool results are covered by the tool tests, not here.",
+"F418": "The operator starts the shared server with the skills setting false, then ' False ' with spaces and capitals",
+"F419": "No skills extension announced, a raw skills list request refused as method not found, and the tools unchanged",
 "F42": "The assistant follows the skills that match the running server version; a user with an old zip removes it",
+"F420": "With skills off the assistant sees no skills and every tool still works",
+"F421": "A server that announces the extension but lists none fails the announce check; one that switches off for every value fails the on cases.",
+"F422": "The operator starts the shared server with the skills setting empty, true, or TRUE",
+"F423": "Skills and tools served, and nothing written to stderr",
+"F424": "Accepted settings keep skills on without a warning",
+"F425": "None found: any stderr line fails the empty-stderr check.",
+"F426": "The operator starts the shared server with a mistyped skills setting: maybe, 0, or off",
+"F427": "Skills and tools stay served; exactly one stderr line names the value and the accepted values true and false",
+"F428": "A typo never hides the skills silently and the operator is told",
+"F429": "A server that treats 0 or off as off fails the served check; one that warns twice fails the exactly-one check.",
+"F430": "An assistant connects over HTTP to the built npm server (node dist/bin.js) or to the built container named by the running address, lists the skills and reads every file",
+"F431": "Exactly the repository skill folders, every file but the evals, byte for byte with the sha256 digests",
+"F432": "The npm package and the container serve the same complete skills",
+"F433": "A container image built from an older commit than the test reads; a build without the bundler plugin lists nothing and fails.",
+"F434": "The assistant lists the tools of the built HTTP server (npm bin or container)",
+"F435": "The built server offers the same tools as before",
+"F436": "A tool whose behaviour changed with name and description unchanged.",
+"F437": "The built npm server is started with LIGHTHOUSE_SKILLS_ENABLED=false and an assistant connects",
+"F438": "No skills extension announced, a raw skills list request refused as method not found, tools unchanged",
+"F439": "The shipped server honours the off setting",
 "F44": "The assistant gets the skills of the running server version with no per-skill setup.",
+"F440": "The container's own off setting is not run; it is the same binary as the npm bin.",
+"F441": "An assistant starts the MCPB bundle runtime over a stdio pipe and lists and reads the skills",
+"F442": "The desktop bundle serves the same complete skills",
+"F443": "A bundle built from an older checkout than the test reads would fail the byte check; a bundle without the plugin lists nothing and fails.",
+"F444": "The assistant lists the tools of the MCPB bundle runtime",
+"F445": "The bundle offers the same tools as before",
+"F446": "The MCPB bundle runtime is started with LIGHTHOUSE_SKILLS_ENABLED=false",
+"F447": "A bundle with skills off shows no skills and keeps every tool",
+"F448": "None found: a runtime that ignores the setting announces the extension and fails.",
+"F449": "The MCPB manifest is read as an MCPB host reads it",
+"F450": "A boolean user setting skills_enabled defaulting to true, forwarded to the server as LIGHTHOUSE_SKILLS_ENABLED",
+"F451": "A user of the desktop bundle can switch the skills off, and they are on by default",
+"F452": "How a given MCPB host renders a boolean is not observed here.",
+"F453": "The existing check packs every skill folder into its release zip and compares the zip entries and bytes with what a built server serves",
+"F454": "Every skill has its zip, and its entries equal the served files, byte for byte",
+"F455": "Hosts without skills over MCP keep their zips, identical to what the server serves",
+"F456": "An unchanged pack script is not re-proved here; the host runs it and the four zip files as verification commands.",
+"F457": "The unchanged build checks run: the build refusing faulty skill folders, and mcp-core reading no environment or file",
+"F458": "A refused build names every faulty folder and only those; mcp-core source keeps to its boundary",
+"F459": "A broken skill folder stops the build instead of reaching a user",
 "F46": "More skills can be added over time at no code cost.",
+"F460": "The source-boundary rule is observed by the architecture test beside it, which the host runs as its own verification command.",
 "F48": "A user or operator can turn the served skills off.",
 "F5": "The skills are served over stdio (npm package), the MCPB bundle, and mcp-http (npm package and container).",
 "F50": "Every way to run the server serves the skills; hosts without skills over MCP keep the zips.",

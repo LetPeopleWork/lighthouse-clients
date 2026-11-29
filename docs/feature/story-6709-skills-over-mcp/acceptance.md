@@ -512,6 +512,542 @@ Case-sensitive false only, no trimming, or off for any value other than true
 ###### Obligations
 
 
+### S9
+
+##### Covers
+
+P3
+
+```text
+An assistant connects over Streamable HTTP to the shared server with the skills setting unset, lists its skills and reads every file of each
+```
+
+```text
+It gets exactly the skill folders of the repository, each with every file but the evals, byte for byte, each digest the sha256 of the repository bytes
+```
+
+```text
+The assistant sees every Lighthouse skill, complete and identical to the repository's
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.e2e\.test\.ts
+
+gives an assistant every Lighthouse skill with all its files\, byte for byte\, and none of its evals
+
+```text
+Files changed after the build; a server that lists the right names but serves a stale or re-encoded copy of a file would fail.
+```
+
+###### Obligations
+
+
+
+
+
+
+
+
+##### Covers
+
+P3
+
+```text
+The assistant reads an evals file of the lighthouse skill over HTTP
+```
+
+```text
+The read is refused as resource not found for that address
+```
+
+```text
+The assistant never receives a skill's test data
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.e2e\.test\.ts
+
+refuses to serve a skill\'s evals file as not found
+
+```text
+A server that refuses every read under the skill would pass this one; the byte check of the listed files rules that out.
+```
+
+###### Obligations
+
+
+
+##### Covers
+
+P3
+
+```text
+The assistant lists the skills twice on one shared server, each request served by a fresh per-request server
+```
+
+```text
+Both lists name exactly the repository skill folders
+```
+
+```text
+Every request sees the skills, not only the first
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.e2e\.test\.ts
+
+serves the skills to a second assistant and a second request on the same server\, not only the first
+
+```text
+A server that shares one attached server across requests is accepted, which is allowed; one that attaches skills to the first request only fails.
+```
+
+###### Obligations
+
+
+##### Covers
+
+P5
+
+```text
+The assistant lists the tools of the shared HTTP server with the skills on
+```
+
+```text
+Names and descriptions equal the shared tool table
+```
+
+```text
+The tools answer as before the upgrade
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.e2e\.test\.ts
+
+still offers the assistant every Lighthouse tool\, as it did before
+
+```text
+A tool whose behaviour changed while its name and description stayed; tool results are covered by the tool tests, not here.
+```
+
+###### Obligations
+
+
+
+##### Covers
+
+P3
+
+```text
+The operator starts the shared server with the skills setting false, then ' False ' with spaces and capitals
+```
+
+```text
+No skills extension announced, a raw skills list request refused as method not found, and the tools unchanged
+```
+
+```text
+With skills off the assistant sees no skills and every tool still works
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.e2e\.test\.ts
+
+announces no skills and lists none\, yet keeps every tool\, when the skills setting is \%j
+
+```text
+A server that announces the extension but lists none fails the announce check; one that switches off for every value fails the on cases.
+```
+
+###### Obligations
+
+
+
+
+
+
+##### Covers
+
+P3
+
+```text
+The operator starts the shared server with the skills setting empty, true, or TRUE
+```
+
+```text
+Skills and tools served, and nothing written to stderr
+```
+
+```text
+Accepted settings keep skills on without a warning
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.e2e\.test\.ts
+
+serves the skills and the tools\, and says nothing on stderr\, when the skills setting is \%j
+
+```text
+None found: any stderr line fails the empty-stderr check.
+```
+
+###### Obligations
+
+
+
+
+
+##### Covers
+
+P3
+
+```text
+The operator starts the shared server with a mistyped skills setting: maybe, 0, or off
+```
+
+```text
+Skills and tools stay served; exactly one stderr line names the value and the accepted values true and false
+```
+
+```text
+A typo never hides the skills silently and the operator is told
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.e2e\.test\.ts
+
+keeps the skills on and warns on stderr which values are accepted when the skills setting is \%j
+
+```text
+A server that treats 0 or off as off fails the served check; one that warns twice fails the exactly-one check.
+```
+
+###### Obligations
+
+
+
+
+##### Covers
+
+P3
+
+```text
+An assistant connects over HTTP to the built npm server (node dist/bin.js) or to the built container named by the running address, lists the skills and reads every file
+```
+
+```text
+Exactly the repository skill folders, every file but the evals, byte for byte with the sha256 digests
+```
+
+```text
+The npm package and the container serve the same complete skills
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.built\.test\.ts
+
+serves every Lighthouse skill with all its files\, byte for byte\, and none of its evals
+
+```text
+A container image built from an older commit than the test reads; a build without the bundler plugin lists nothing and fails.
+```
+
+###### Obligations
+
+
+
+
+
+
+
+##### Covers
+
+P5
+
+```text
+The assistant lists the tools of the built HTTP server (npm bin or container)
+```
+
+```text
+Names and descriptions equal the shared tool table
+```
+
+```text
+The built server offers the same tools as before
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.built\.test\.ts
+
+still offers the assistant every Lighthouse tool\, as it did before
+
+```text
+A tool whose behaviour changed with name and description unchanged.
+```
+
+###### Obligations
+
+
+
+##### Covers
+
+P3
+
+```text
+The built npm server is started with LIGHTHOUSE_SKILLS_ENABLED=false and an assistant connects
+```
+
+```text
+No skills extension announced, a raw skills list request refused as method not found, tools unchanged
+```
+
+```text
+The shipped server honours the off setting
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-http\/src\/skills\.built\.test\.ts
+
+announces no skills and lists none\, yet keeps every tool\, when the built server is started with skills off
+
+```text
+The container's own off setting is not run; it is the same binary as the npm bin.
+```
+
+###### Obligations
+
+
+
+
+
+##### Covers
+
+P3
+
+```text
+An assistant starts the MCPB bundle runtime over a stdio pipe and lists and reads the skills
+```
+
+```text
+Exactly the repository skill folders, every file but the evals, byte for byte with the sha256 digests
+```
+
+```text
+The desktop bundle serves the same complete skills
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-stdio\/src\/skills\.mcpb\.built\.test\.ts
+
+serves every Lighthouse skill with all its files\, byte for byte\, and none of its evals
+
+```text
+A bundle built from an older checkout than the test reads would fail the byte check; a bundle without the plugin lists nothing and fails.
+```
+
+###### Obligations
+
+
+
+
+
+
+
+##### Covers
+
+P5
+
+```text
+The assistant lists the tools of the MCPB bundle runtime
+```
+
+```text
+Names and descriptions equal the shared tool table
+```
+
+```text
+The bundle offers the same tools as before
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-stdio\/src\/skills\.mcpb\.built\.test\.ts
+
+still offers the assistant every Lighthouse tool\, as it did before
+
+```text
+A tool whose behaviour changed with name and description unchanged.
+```
+
+###### Obligations
+
+
+
+##### Covers
+
+P3
+
+```text
+The MCPB bundle runtime is started with LIGHTHOUSE_SKILLS_ENABLED=false
+```
+
+```text
+No skills extension announced, a raw skills list request refused as method not found, tools unchanged
+```
+
+```text
+A bundle with skills off shows no skills and keeps every tool
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-stdio\/src\/skills\.mcpb\.built\.test\.ts
+
+announces no skills and lists none\, yet keeps every tool\, when the bundle is started with skills off
+
+```text
+None found: a runtime that ignores the setting announces the extension and fails.
+```
+
+###### Obligations
+
+
+
+
+
+##### Covers
+
+P3
+
+```text
+The MCPB manifest is read as an MCPB host reads it
+```
+
+```text
+A boolean user setting skills_enabled defaulting to true, forwarded to the server as LIGHTHOUSE_SKILLS_ENABLED
+```
+
+```text
+A user of the desktop bundle can switch the skills off, and they are on by default
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-stdio\/src\/skills\.mcpb\.built\.test\.ts
+
+lets a user of an MCPB host switch the skills off with a yes\-or\-no setting that is on by default
+
+```text
+How a given MCPB host renders a boolean is not observed here.
+```
+
+###### Obligations
+
+
+##### Covers
+
+P6
+
+```text
+The existing check packs every skill folder into its release zip and compares the zip entries and bytes with what a built server serves
+```
+
+```text
+Every skill has its zip, and its entries equal the served files, byte for byte
+```
+
+```text
+Hosts without skills over MCP keep their zips, identical to what the server serves
+```
+
+##### Disposition
+
+Tested
+
+skills\/skills\.served\.built\.test\.ts
+
+are\, for every skill\, exactly the files of that skill\'s release zip\, byte for byte
+
+```text
+An unchanged pack script is not re-proved here; the host runs it and the four zip files as verification commands.
+```
+
+###### Obligations
+
+
+
+##### Covers
+
+P3
+
+```text
+The unchanged build checks run: the build refusing faulty skill folders, and mcp-core reading no environment or file
+```
+
+```text
+A refused build names every faulty folder and only those; mcp-core source keeps to its boundary
+```
+
+```text
+A broken skill folder stops the build instead of reaching a user
+```
+
+##### Disposition
+
+Tested
+
+packages\/mcp\-core\/build\/collectServedSkills\.test\.ts
+
+refuses a build that has broken folders\, naming every broken folder and only those \(L3\)
+
+```text
+The source-boundary rule is observed by the architecture test beside it, which the host runs as its own verification command.
+```
+
+###### Obligations
+
+
+
+
 ## Expectations
 
 ### Rows

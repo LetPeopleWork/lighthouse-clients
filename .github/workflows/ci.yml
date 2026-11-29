@@ -81,6 +81,14 @@ jobs:
             && echo "mcp-http container smoke: PASS" \
             || (echo "mcp-http container smoke: FAIL - unexpected output"; exit 1)
 
+      # The container serves the same skills as the npm package; listing them reads no Lighthouse.
+      - name: Skills served by the mcp-http container
+        run: |
+          docker run -d --rm --name mcp-http-skills -p 3333:3333 \
+            -e LIGHTHOUSE_URL=http://127.0.0.1:5000 -e HOST=0.0.0.0 mcp-http:verify
+          trap 'docker stop mcp-http-skills' EXIT
+          LIGHTHOUSE_MCP_HTTP_URL=http://127.0.0.1:3333 pnpm test:built packages/mcp-http/src/skills.built.test.ts
+
   # The integration smoke with the packages built from this commit, before anything is published.
   # The latest leg gates the release: it is the server users run today. The dev-latest leg carries server
   # changes not yet released, so it may fail for reasons this commit cannot fix. On a push to main it only

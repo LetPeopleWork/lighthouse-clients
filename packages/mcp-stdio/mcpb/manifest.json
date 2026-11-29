@@ -39,7 +39,8 @@
       "args": ["${__dirname}/server/launcher.cjs"],
       "env": {
         "LIGHTHOUSE_URL": "${user_config.lighthouse_url}",
-        "LIGHTHOUSE_API_KEY": "${user_config.api_key}"
+        "LIGHTHOUSE_API_KEY": "${user_config.api_key}",
+        "LIGHTHOUSE_SKILLS_ENABLED": "${user_config.skills_enabled}"
       }
     }
   },
@@ -55,6 +56,13 @@
       "title": "API Key (optional)",
       "description": "API key for Lighthouse instances that require authentication. Leave empty when auth is disabled.",
       "sensitive": true,
+      "required": false
+    },
+    "skills_enabled": {
+      "type": "boolean",
+      "title": "Serve the Lighthouse skills",
+      "description": "Lets your assistant list and read the Lighthouse skills over MCP. Switch it off to serve none; the tools stay as they are.",
+      "default": true,
       "required": false
     }
   },
