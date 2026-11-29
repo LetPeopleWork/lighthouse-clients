@@ -32,6 +32,7 @@ Authentication is optional. If the target Lighthouse instance requires an API ke
 | --- | --- | --- |
 | `LIGHTHOUSE_URL` | No | Explicit Lighthouse base URL. Must be a valid `http` or `https` URL. |
 | `LIGHTHOUSE_API_KEY` | No | API key used for Lighthouse requests. |
+| `LIGHTHOUSE_SKILLS_ENABLED` | No | `false` serves no skills. Unset, empty or `true` serves them. See [Skills](#skills). |
 
 If `LIGHTHOUSE_URL` is not set, the package tries standalone discovery using the Lighthouse lock file:
 
@@ -173,6 +174,14 @@ TOON is a structured text format designed for LLM consumption.
 MCP clients that display raw tool results will see TOON-encoded output.
 
 A tool that carries a `summary` states its answer there as the web does, in the instance's terminology. An object answer carries it as a `summary` field beside the facts. A list answer keeps its facts block exactly as before and carries the summary in a second text block, `summary: …`. Every other field is the facts, unchanged; when the tool does not recognise the answer's shape it adds no summary.
+
+### Skills
+
+The server serves every skill in the repository's `skills/` folder to hosts that load skills over MCP, such as Claude Code or VS Code with GitHub Copilot. The skills are built into the package, so they always match the server version. If you installed a skill zip in such a host, remove it, or the host has the skill twice.
+
+`LIGHTHOUSE_SKILLS_ENABLED=false` (trimmed, any case) turns them off: the server announces no skills extension and the tools stay. Unset, empty or `true` keeps them on. Any other value keeps them on and writes one warning to stderr at start. In the MCPB bundle the setting is `skills_enabled`, yes or no, on by default.
+
+After a server upgrade, your assistant may ask you to approve the Lighthouse skills again, because their files changed.
 
 ### Usage data
 

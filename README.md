@@ -103,6 +103,18 @@ docker run --rm \
 
 See [packages/mcp-http/README.md](packages/mcp-http/README.md) for MCP client setup and Docker deployment guidance.
 
+## Skills
+
+Use Claude Code or VS Code with GitHub Copilot, or another assistant that supports the MCP Skills extension? Connect the Lighthouse MCP server and all skills come with it, always matching your server version. For other assistants, download the zips below.
+
+Both MCP servers (`@letpeoplework/lighthouse-mcp-stdio` and `@letpeoplework/lighthouse-mcp-http`, npm and container) serve every skill in `skills/`, built into the package at build time. The skill zips attached to each GitHub Release stay the way to install a skill in an assistant that does not load skills from an MCP server.
+
+If you installed a skill zip in a host that loads skills over MCP, remove it, or the host has the skill twice.
+
+To serve no skills, set `LIGHTHOUSE_SKILLS_ENABLED=false`. The server then announces no skills extension and the tools stay. Unset, empty or `true` keeps the skills on; any other value keeps them on and warns at start. In the MCPB bundle (Claude Desktop extension) the same setting is `skills_enabled`, yes or no, on by default.
+
+After you upgrade the server, your assistant may ask you to approve the Lighthouse skills again, because their files changed: hosts tie their approval to the file digests.
+
 ## Package Guides
 
 - [packages/cli/README.md](packages/cli/README.md): CLI installation, connection setup, commands, and output formats.

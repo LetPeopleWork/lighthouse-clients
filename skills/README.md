@@ -23,6 +23,12 @@ skills/
 A skill ships a zip once its folder has a `SKILL.md`. Eval cases written before their skill can wait under
 `test-support/pending-skill-evals/<name>/` and move into `skills/<name>/evals/` with its `SKILL.md`.
 
+## Served over MCP
+
+The MCP servers (`lighthouse-mcp-stdio` and `lighthouse-mcp-http`) serve every skill folder, built into the package at build time. A new folder under `skills/` with a `SKILL.md` is served after the next build, with no code change. `evals/` is never served.
+
+The build refuses a broken folder and names it: a missing `SKILL.md`, a frontmatter `name` that is not the folder's name, a folder name that is not a skill name, a file whose name starts with `.`, or a description over 1024 characters. `LIGHTHOUSE_SKILLS_ENABLED=false` turns the serving off at runtime; the zips below are unaffected.
+
 ## Packing
 
 ```

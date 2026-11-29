@@ -29,6 +29,7 @@ The HTTP runtime exposes Lighthouse as MCP tools for:
 | `HOST` | No | Bind host. Defaults to `127.0.0.1`. |
 | `PORT` | No | Bind port. Defaults to `3333`. |
 | `LIGHTHOUSE_USAGE_DATA` | No | `on` sends usage data for everyone this server serves. Off when unset. See [Usage data](#usage-data). |
+| `LIGHTHOUSE_SKILLS_ENABLED` | No | `false` serves no skills. Unset, empty or `true` serves them. See [Skills](#skills). |
 
 Set either `LIGHTHOUSE_API_KEY` or `LIGHTHOUSE_BEARER_TOKEN` when the target Lighthouse instance requires authentication and callers do not bring their own credential.
 
@@ -182,6 +183,14 @@ TOON is a structured text format designed for LLM consumption.
 MCP clients that display raw tool results will see TOON-encoded output.
 
 A tool that carries a `summary` states its answer there as the web does, in the instance's terminology. An object answer carries it as a `summary` field beside the facts. A list answer keeps its facts block exactly as before and carries the summary in a second text block, `summary: …`. Every other field is the facts, unchanged; when the tool does not recognise the answer's shape it adds no summary.
+
+### Skills
+
+The server, from npm or the container image, serves every skill in the repository's `skills/` folder to hosts that load skills over MCP, such as Claude Code or VS Code with GitHub Copilot. The skills are built into the package, so they always match the server version. Whoever runs the server decides for everyone it serves. If a user installed a skill zip in such a host, they should remove it, or the host has the skill twice.
+
+`LIGHTHOUSE_SKILLS_ENABLED=false` (trimmed, any case) turns them off: the server announces no skills extension and the tools stay. Unset, empty or `true` keeps them on. Any other value keeps them on and writes one warning at start.
+
+After a server upgrade, assistants may ask their users to approve the Lighthouse skills again, because their files changed.
 
 ### Usage data
 

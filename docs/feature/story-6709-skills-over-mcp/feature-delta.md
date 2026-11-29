@@ -67,6 +67,13 @@ over time, so it should account for that" (a new skill folder is served with no 
   (`docs/aiintegration.md` and the clients README) add which hosts load skills from the MCP server, "remove an
   installed skill zip in such a host", and that `LIGHTHOUSE_SKILLS_ENABLED=false` turns it off. The host list is
   verified again before S10 writes it.
+- Host list re-check (2026-11-29 11:14, maintainer answered "A"): only Claude Code (public beta since v2.1.331)
+  and VS Code with GitHub Copilot (on by default since 1.147) are confirmed to load skills over the MCP Skills
+  extension; Claude web and desktop are unconfirmed (sources: the ext-skills implementations list and the MCP
+  client matrix, both undated). The line becomes: "Use Claude Code or VS Code with GitHub Copilot, or another
+  assistant that supports the MCP Skills extension? Connect the Lighthouse MCP server and all skills come with it,
+  always matching your server version. For other assistants, download the zips below." The docs name the same
+  hosts.
 - No other UI in this feature.
 
 ## DEVOPS (2026-11-29, AFK)
