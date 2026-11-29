@@ -8,10 +8,14 @@ const FRONTMATTER_FENCE = "---";
 const NAME_KEY = "name:";
 const MAX_NAME_LENGTH = 64;
 const SKILL_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/u;
+// A SKILL.md saved on Windows ends its lines with CRLF; its frontmatter means the same as with LF.
+const LINE_BREAK = /\r?\n/u;
 
 // Read the way scripts/pack-skills.sh reads it, so the zip and the served skill accept the same folders.
 const frontmatterNameOf = (skillFile: Uint8Array): string | undefined => {
-  const [opening, ...rest] = new TextDecoder().decode(skillFile).split("\n");
+  const [opening, ...rest] = new TextDecoder()
+    .decode(skillFile)
+    .split(LINE_BREAK);
   if (opening !== FRONTMATTER_FENCE) {
     return undefined;
   }

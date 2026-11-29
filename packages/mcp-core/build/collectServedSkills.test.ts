@@ -245,4 +245,17 @@ describe("the build's check of the skill folders", () => {
       ),
     );
   });
+
+  it("reads a SKILL.md saved with Windows line endings the same as one saved with Unix line endings", async () => {
+    const check = await theBuildsSkillFolderCheck();
+    const windowsSkillFile = text(
+      "---\r\nname: flow-coaching\r\ndescription: A skill for the build check.\r\n---\r\n\r\nBody.\r\n",
+    );
+
+    const outcome = check({
+      "flow-coaching": { "SKILL.md": windowsSkillFile },
+    });
+
+    thenTheBuildServes(outcome, { "flow-coaching/SKILL.md": windowsSkillFile });
+  });
 });

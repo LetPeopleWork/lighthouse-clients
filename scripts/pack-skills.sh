@@ -22,6 +22,7 @@ fail() {
 frontmatter_name() {
   local skill_file="$1"
   awk '
+    { sub(/\r$/, "") }
     NR == 1 { if ($0 != "---") exit; next }
     $0 == "---" { exit }
     /^name:/ { sub(/^name:[[:space:]]*/, ""); sub(/[[:space:]]+$/, ""); print; exit }
