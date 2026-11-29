@@ -462,7 +462,7 @@
 "L7",
 "L7/F207"
 ],
-"still_passes_if": "F440",
+"still_passes_if": "F461",
 "test": "announces no skills and lists none, yet keeps every tool, when the built server is started with skills off",
 "test_path": "packages/mcp-http/src/skills.built.test.ts"
 },
@@ -591,7 +591,7 @@
 "C": 1,
 "D": 16,
 "E": 11,
-"F": 460,
+"F": 461,
 "K": 14,
 "L": 7,
 "N": 7,
@@ -2362,7 +2362,6 @@
 "F438": "No skills extension announced, a raw skills list request refused as method not found, tools unchanged",
 "F439": "The shipped server honours the off setting",
 "F44": "The assistant gets the skills of the running server version with no per-skill setup.",
-"F440": "The container's own off setting is not run; it is the same binary as the npm bin.",
 "F441": "An assistant starts the MCPB bundle runtime over a stdio pipe and lists and reads the skills",
 "F442": "The desktop bundle serves the same complete skills",
 "F443": "A bundle built from an older checkout than the test reads would fail the byte check; a bundle without the plugin lists nothing and fails.",
@@ -2384,6 +2383,7 @@
 "F459": "A broken skill folder stops the build instead of reaching a user",
 "F46": "More skills can be added over time at no code cost.",
 "F460": "The source-boundary rule is observed by the architecture test beside it, which the host runs as its own verification command.",
+"F461": "Known limit: no automated test runs the off setting against the container. The container honours the switch because it runs the same dist/bin.js; the host observed this once by a probe on the mcp-http:skills image built from HEAD 3421ae7 (off: initialize names no skills extension and a raw skills/list POST to /mcp returns -32601; true: extension announced and all four skills listed), not by an automated test.",
 "F48": "A user or operator can turn the served skills off.",
 "F5": "The skills are served over stdio (npm package), the MCPB bundle, and mcp-http (npm package and container).",
 "F50": "Every way to run the server serves the skills; hosts without skills over MCP keep the zips.",

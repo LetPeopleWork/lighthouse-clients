@@ -841,7 +841,7 @@ packages\/mcp\-http\/src\/skills\.built\.test\.ts
 announces no skills and lists none\, yet keeps every tool\, when the built server is started with skills off
 
 ```text
-The container's own off setting is not run; it is the same binary as the npm bin.
+Known limit: no automated test runs the off setting against the container. The container honours the switch because it runs the same dist/bin.js; the host observed this once by a probe on the mcp-http:skills image built from HEAD 3421ae7 (off: initialize names no skills extension and a raw skills/list POST to /mcp returns -32601; true: extension announced and all four skills listed), not by an automated test.
 ```
 
 ###### Obligations
