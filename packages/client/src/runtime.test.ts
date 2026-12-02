@@ -1980,6 +1980,94 @@ describe("createLighthouseClient", () => {
     expect(result.error.reason.toLowerCase()).toContain("re-fetch");
   });
 
+  const problemResponse = (
+    status: number,
+    body: Record<string, string>,
+  ): MockResponse => ({
+    ok: false,
+    status,
+    text: async () => JSON.stringify(body),
+    json: async () => body,
+  });
+
+  it("shows the server's problem detail for a refused 400 write", async () => {
+    const client = getConflictClient(
+      problemResponse(400, {
+        code: "team-item-type-not-on-level",
+        title: "Item type not on the level",
+        detail: "Spike is not mapped to the Team level on Jira Cloud.",
+      }),
+    );
+
+    const result = await client.updateTeam(7, { name: "Team Seven" });
+
+    expect(result.ok).toBe(false);
+    if (result.ok) {
+      throw new Error("Expected an error result");
+    }
+    expect(result.error.reason).toBe(
+      "Spike is not mapped to the Team level on Jira Cloud.",
+    );
+    expect(result.error.category).toBe("unexpected");
+    expect(result.error.problemCode).toBe("team-item-type-not-on-level");
+    expect(result.error.problemTitle).toBe("Item type not on the level");
+  });
+
+  it("falls back to the problem title when a refusal has no detail", async () => {
+    const client = getConflictClient(
+      problemResponse(400, { title: "Item type not on the level" }),
+    );
+
+    const result = await client.updateTeam(7, { name: "Team Seven" });
+
+    if (result.ok) {
+      throw new Error("Expected an error result");
+    }
+    expect(result.error.reason).toBe("Item type not on the level");
+  });
+
+  it("keeps the bare status line when a refusal has no body", async () => {
+    const client = getConflictClient({
+      ok: false,
+      status: 400,
+      text: async () => "",
+      json: async () => {
+        throw new Error("no json body");
+      },
+    });
+
+    const result = await client.updateTeam(7, { name: "Team Seven" });
+
+    if (result.ok) {
+      throw new Error("Expected an error result");
+    }
+    expect(result.error.reason).toBe("Request failed with status 400.");
+  });
+
+  it("shows a 409 that is not a race as the server's detail, without the re-fetch hint", async () => {
+    const client = getConflictClient(
+      problemResponse(409, {
+        code: "level-removed",
+        title: "Level removed",
+        detail:
+          "There is no Portfolio level. A System Admin adds it back in Settings.",
+      }),
+    );
+
+    const result = await client.updateTeam(7, { name: "Team Seven" });
+
+    if (result.ok) {
+      throw new Error("Expected an error result");
+    }
+    expect(result.error.category).toBe("unexpected");
+    expect(result.error.statusCode).toBe(409);
+    expect(result.error.reason).toBe(
+      "There is no Portfolio level. A System Admin adds it back in Settings.",
+    );
+    expect(result.error.reason.toLowerCase()).not.toContain("re-fetch");
+    expect(result.error.problemCode).toBe("level-removed");
+  });
+
   it("leaves non-409 write failures on their existing generic category", async () => {
     const client = getConflictClient({
       ok: false,

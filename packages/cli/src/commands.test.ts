@@ -7,6 +7,7 @@ import type {
   CumulativeStateTimeResult,
   RecurringBlackoutRule,
 } from "@letpeoplework/lighthouse-client";
+import { createLighthouseClient } from "@letpeoplework/lighthouse-client";
 import { describe, expect, it, vi } from "vitest";
 import { type RunCliCommandDependencies, runCliCommand } from "./index";
 import type { OutputFormat } from "./output";
@@ -2722,4 +2723,58 @@ describe("lh config usage-data without usage data wired in", () => {
       expect(lines).toContain("  lh config usage-data on|off");
     },
   );
+});
+
+describe("lh shows what the server refused with, not a bare status", () => {
+  const refusedWith = (status: number, body: Record<string, string>) => {
+    const fetch = async (url: string) => {
+      const isVersion = new URL(url).pathname.endsWith("/v1/version/current");
+      const answer = isVersion ? "v26.10.7.1" : body;
+      return {
+        ok: isVersion,
+        status: isVersion ? 200 : status,
+        text: async () => JSON.stringify(answer),
+        json: async () => answer,
+      };
+    };
+    const { dependencies } = getDependencies({
+      connection: {
+        mode: "server",
+        endpointUrl: "http://localhost:5000",
+        authMode: "disabled",
+      },
+      readTextFile: async () => '{"name":"Team Seven"}',
+    });
+    return {
+      ...dependencies,
+      createClient: (used: CliConnection) =>
+        createLighthouseClient(
+          {
+            connection: {
+              kind: "explicit",
+              lighthouseUrl: used.mode === "server" ? used.endpointUrl : "",
+            },
+          },
+          { fetch },
+        ),
+    } as RunCliCommandDependencies;
+  };
+
+  // @error
+  it("prints the problem detail of a refused team update", async () => {
+    const result = await runCliCommand(
+      ["team", "update", "--id", "7", "--payload-file", "payload.json"],
+      refusedWith(400, {
+        code: "team-item-type-not-on-level",
+        title: "Item type not on the level",
+        detail: "Spike is not mapped to the Team level on Jira Cloud.",
+      }),
+    );
+
+    expect(result.exitCode).toBe(1);
+    expect(result.stderr).toContain(
+      "Spike is not mapped to the Team level on Jira Cloud.",
+    );
+    expect(result.stderr).not.toContain("Request failed with status 400");
+  });
 });

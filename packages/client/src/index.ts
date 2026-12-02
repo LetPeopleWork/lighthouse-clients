@@ -1899,11 +1899,18 @@ const withProblem = (
   };
 };
 
+const getServerRefusalReason = (body: unknown): string | undefined =>
+  getProblemString(body, "detail") ?? getProblemString(body, "title");
+
 const toResponseError = async (
   response: ConnectivityFetchResponse,
 ): Promise<LighthouseApiError> => {
   const body = await getResponseBody(response);
-  if (response.status === CONCURRENCY_CONFLICT_STATUS) {
+  const problemCode = getProblemString(body, "code");
+  const isRace =
+    response.status === CONCURRENCY_CONFLICT_STATUS &&
+    (problemCode === undefined || problemCode === "concurrency-conflict");
+  if (isRace) {
     return withProblem(
       toConcurrencyConflictError(getProblemDetailsMessage(body)),
       body,
@@ -1913,7 +1920,8 @@ const toResponseError = async (
   return withProblem(
     toApiError(
       response.status,
-      `Request failed with status ${response.status}.`,
+      getServerRefusalReason(body) ??
+        `Request failed with status ${response.status}.`,
     ),
     body,
   );

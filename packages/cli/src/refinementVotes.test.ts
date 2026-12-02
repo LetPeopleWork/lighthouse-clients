@@ -1335,40 +1335,33 @@ describe("lh refinement says a refusal that is not about the vote the way every 
   it.each([
     {
       refusal: refusing(404, "Not Found"),
-      says: "misconfigured: Request failed with status 404.",
-      notTheTitle: "Not Found",
+      says: "misconfigured: Not Found",
     },
     {
       refusal: refusing(403, "Forbidden"),
-      says: "unauthorized: Request failed with status 403.",
-      notTheTitle: "Forbidden",
+      says: "unauthorized: Forbidden",
     },
     {
       refusal: refusing(
         400,
         "A vote needs an answer and the channel it was cast from.",
       ),
-      says: "unexpected: Request failed with status 400.",
-      notTheTitle: "A vote needs an answer",
+      says: "unexpected: A vote needs an answer and the channel it was cast from.",
     },
-  ])(
-    "says '$says' rather than the bare title",
-    async ({ refusal, says, notTheTitle }) => {
-      const lighthouse = aLighthouse({
-        voter: { name: ANA_LIMA },
-        answers: { [`POST ${workItemPath("GR-051")}/votes`]: refusal },
-      });
+  ])("says '$says'", async ({ refusal, says }) => {
+    const lighthouse = aLighthouse({
+      voter: { name: ANA_LIMA },
+      answers: { [`POST ${workItemPath("GR-051")}/votes`]: refusal },
+    });
 
-      const result = await runCliCommand(
-        onGravity("vote", "--work-item", "GR-051", "--answer", "yes"),
-        lighthouse.dependencies,
-      );
+    const result = await runCliCommand(
+      onGravity("vote", "--work-item", "GR-051", "--answer", "yes"),
+      lighthouse.dependencies,
+    );
 
-      expect(result.exitCode).toBe(1);
-      expect(result.stderr.trim()).toBe(says);
-      expect(result.stderr).not.toContain(notTheTitle);
-    },
-  );
+    expect(result.exitCode).toBe(1);
+    expect(result.stderr.trim()).toBe(says);
+  });
 });
 
 describe("lh refinement get stars only a vote Lighthouse says is the caller's", () => {
