@@ -235,7 +235,7 @@ importers:
         version: 4.4.0
       undici:
         specifier: ^8.1.0
-        version: 8.13.1
+        version: 8.14.0
 
   packages/client: {}
 
@@ -270,7 +270,7 @@ importers:
         version: 2.4.0
       undici:
         specifier: ^8.1.0
-        version: 8.13.1
+        version: 8.14.0
 
   packages/mcp-stdio:
     dependencies:
@@ -285,7 +285,7 @@ importers:
         version: 2.4.0
       undici:
         specifier: ^8.1.0
-        version: 8.13.1
+        version: 8.14.0
 
 packages:
 
@@ -1949,8 +1949,8 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@8.13.1:
-    resolution: {integrity: sha512-Kt7EaPjh0s93lJH/PmW3d5rhkcpUa6fS3jqZ7+YGxNd9L7Xy/i827xe4C2uhhq+pJebM4tQOl5AgHmW11G5Skg==}
+  undici@8.14.0:
+    resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
     engines: {node: '>=22.19.0'}
 
   unicorn-magic@0.3.0:
@@ -3573,7 +3573,7 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@8.13.1: {}
+  undici@8.14.0: {}
 
   unicorn-magic@0.3.0: {}
 
