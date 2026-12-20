@@ -40,12 +40,7 @@ export type UsageDataStep = {
 
 /** How a step ended. Never carries the consent token. */
 export type UsageDataOutcome =
-  | "nothing"
-  | "sent"
-  | "kept-yes"
-  | "kept-no"
-  | "unanswered"
-  | "not-recorded";
+  "nothing" | "sent" | "kept-yes" | "kept-no" | "unanswered" | "not-recorded";
 
 /** A command's own answer never waits on usage data for longer than this, whatever Lighthouse does. */
 export const USAGE_DATA_BUDGET_MS = 1_000;
@@ -217,9 +212,7 @@ const settle = async (
 
 /** How turning usage data off ended. Never carries the consent token. */
 export type UsageDataWithdrawal =
-  | "off"
-  | "off-lighthouse-not-told"
-  | "unreadable";
+  "off" | "off-lighthouse-not-told" | "unreadable";
 
 export type UsageDataWithdrawalDependencies = {
   readonly lighthouse: Pick<LighthouseClient, "revokeUsageData">;

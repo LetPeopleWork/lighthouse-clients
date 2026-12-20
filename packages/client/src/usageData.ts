@@ -18,8 +18,7 @@ export type PlainUsageDataEventName =
 
 /** The usage events that say when, relative to the Team's Refinement, a vote was cast. */
 export type SizingUsageDataEventName =
-  | "TeamSizingVoteCast"
-  | "TeamSizingReadinessReached";
+  "TeamSizingVoteCast" | "TeamSizingReadinessReached";
 
 /** The usage event that says which verdict a Team's Refinement showed on its Refinement day. */
 export type VerdictUsageDataEventName = "TeamRefinementDayVerdictShown";
@@ -38,9 +37,7 @@ export type UsageDataEventName =
 export type UsageDataRefinementVerdict = "Below" | "In" | "Above" | "None";
 
 export type UsageDataSizingMoment =
-  | "NoCadence"
-  | "OnRefinementDay"
-  | "OnOtherDay";
+  "NoCadence" | "OnRefinementDay" | "OnOtherDay";
 
 /** Something a person did that is worth counting: names and values from closed lists, never free text. */
 export type UsageDataOccurrence =
