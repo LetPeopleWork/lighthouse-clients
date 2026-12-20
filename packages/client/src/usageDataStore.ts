@@ -11,9 +11,7 @@ import { getVoterKeyScope, getVoterKeyStorePath } from "./voterKeyStore";
 
 /** The answer kept for a Lighthouse, undefined when never asked there, or "unreadable" when the file is not ours. */
 export type UsageDataStoreReading =
-  | StoredUsageDataAnswer
-  | undefined
-  | "unreadable";
+  StoredUsageDataAnswer | undefined | "unreadable";
 
 /**
  * The usage data answers this machine keeps, one per Lighthouse, shared by the command line and the local

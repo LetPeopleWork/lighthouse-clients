@@ -574,10 +574,7 @@ export const createLighthouseAuthContext = (
 // ── CLI connection types ──────────────────────────────────────────────────────
 
 export type CliServerAuthMode =
-  | "disabled"
-  | "required"
-  | "blocked"
-  | "misconfigured";
+  "disabled" | "required" | "blocked" | "misconfigured";
 
 export type ServerAuthModeResult = {
   readonly mode: CliServerAuthMode;
@@ -599,8 +596,7 @@ export type CliAuthSessionStartError = {
 };
 
 export type CliAuthSessionStartOutcome =
-  | CliAuthSessionStartResult
-  | CliAuthSessionStartError;
+  CliAuthSessionStartResult | CliAuthSessionStartError;
 
 export type CliAuthSessionPollResult =
   | { readonly status: "pending" }
@@ -1222,9 +1218,7 @@ export type RecurringBlackoutRuleInput = {
 export type RefinementVerdict = "Below" | "In" | "Above";
 
 export type NeedUnavailableReason =
-  | "NoCadence"
-  | "InsufficientData"
-  | "NoRefinementStates";
+  "NoCadence" | "InsufficientData" | "NoRefinementStates";
 
 export type RefinementNeed = {
   readonly verdict: RefinementVerdict | null;
