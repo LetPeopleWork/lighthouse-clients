@@ -1,5 +1,12 @@
 # @letpeoplework/lighthouse-cli
 
+## 1.11.1
+
+### Patch Changes
+
+- Updated dependencies [[`5e9ee93`](https://github.com/LetPeopleWork/lighthouse-clients/commit/5e9ee93d05a3e30b5414a9d98b7c042aeb673f78)]:
+  - @letpeoplework/lighthouse-client@1.13.1
+
 ## 1.11.0
 
 ### Minor Changes

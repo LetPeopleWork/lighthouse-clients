@@ -1,5 +1,11 @@
 # @letpeoplework/lighthouse-client
 
+## 1.13.1
+
+### Patch Changes
+
+- [`5e9ee93`](https://github.com/LetPeopleWork/lighthouse-clients/commit/5e9ee93d05a3e30b5414a9d98b7c042aeb673f78) Thanks [@huserben](https://github.com/huserben)! - A refused request now shows the server's problem detail (or title) as its reason instead of a bare status line, and a 409 that is not a concurrency conflict no longer carries the re-fetch hint.
+
 ## 1.13.0
 
 ### Minor Changes

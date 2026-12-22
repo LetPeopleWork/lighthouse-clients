@@ -5,6 +5,7 @@
     { "repo": "LetPeopleWork/lighthouse-clients" }
   ],
   "commit": false,
+  "format": false,
   "fixed": [],
   "linked": [],
   "access": "public",
